@@ -15,7 +15,7 @@
   - Only a function body can hold one. A top-level `const` is an error.
   - It has no `await`. The answer form `const x: T = await request(...)` is unchanged.
   - The name is a boolean for the rest of its block. The walk evaluates it. The walk never asks it.
-  - These are errors: a duplicate name, a name that shadows a parameter or another const, a use before the declaration, and a value that is not boolean.
+  - These are errors: a duplicate name, a name that shadows a parameter, an answer or another const, a use before the declaration, and a value that is not boolean.
   - An unused const is a warning.
   - A doc comment before the const is allowed. The graph shows it as the label of the decision.
 
@@ -31,8 +31,8 @@
   - Long conditions use named consts. Rewrite `if (ready && !blocked && kind === "bug")` like this:
 
 ```
-const canStart = ready && !blocked;
-if (canStart && kind === "bug") {
+const can_start = ready && !blocked;
+if (can_start && kind === "bug") {
 ```
 
 ## 7. Values
