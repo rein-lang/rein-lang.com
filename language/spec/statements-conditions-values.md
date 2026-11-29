@@ -11,7 +11,7 @@
 - A statement after a `return`, or after a `switch` that always returns, is an error: `unreachable statement`.
 - A function must return on every path. A body that can end without a return is an error: `every path must return something; end the function with a return`.
 - A function returns something on every path: a string, a template, or a reference to another function. `return;` with no value is an error.
-- A boolean `const` names a condition. Its form is `const name = <condition>;`. The `: boolean` annotation is optional.
+- A boolean `const` names a condition. Its form is `const name = <condition>;`, where the `;` is optional. The `: boolean` annotation is optional.
   - Only a function body can hold one. A top-level `const` is an error.
   - It has no `await`. The answer form `const x: T = await request(...)` is unchanged.
   - The name is a boolean for the rest of its block. The walk evaluates it. The walk never asks it.
@@ -32,6 +32,7 @@
 
 ```
 const can_start = ready && !blocked;
+
 if (can_start && kind === "bug") {
   return `start the bug fix`;
 }
