@@ -26,13 +26,15 @@
 - A `string` parameter, or a `string` field of a struct answer, cannot be read by a condition or a switch (section 4, Inputs). A `boolean` or union field of a struct answer (`pick.task`) is used like a boolean or union answer.
 - `!`, `&&`, `||` combine conditions. `!` binds tightest, then `&&`, then `||`. Parentheses group.
 - Evaluation of `&&` and `||` stops early when the result is known.
-- An `if` condition and a boolean const value have at most 2 operands. An operand is a boolean parameter or a comparison. `!` does not count.
+- An `if` condition and a boolean const value have at most 2 operands. Each name in a condition counts as 1: a boolean parameter, a boolean answer or answer field (such as `pick.ready`), or a boolean const name. A comparison (`x === "a"`) counts as 1. `!` adds none.
   - Going over the limit is a warning for now. A later release makes it an error.
   - Long conditions use named consts. Rewrite `if (ready && !blocked && kind === "bug")` like this:
 
 ```
 const can_start = ready && !blocked;
 if (can_start && kind === "bug") {
+  return `start the bug fix`;
+}
 ```
 
 ## 7. Values

@@ -43,7 +43,7 @@ Helpful errors from the parser:
 | `else` | `Rein has no `else`: end the `if` block with a return, and handle the other case after it` |
 | `return;` with no value | `` `return` needs a value: a string, a template, or `@./function` `` |
 | `true` or `false` in a condition or comparison | `use the boolean parameter directly` |
-| a doc comment in any other place | `the doc comment must go right before `export default function`, an `interface`, a parameter, a field, or a const answer` |
+| a doc comment in any other place | `the doc comment must go right before `export default function`, an `interface`, a parameter, a field, a const answer, or a boolean const` |
 | `x: Name` or `x: @./name` as a parameter | `` a struct parameter is destructured: write `{ field, ... }: Name` `` |
 | a doc comment before a struct parameter | `` a struct parameter has no doc comment; document each field in its `interface` `` |
 | `await` of a name other than `request` or a reference | `only `request` or a reference like `@program` can be awaited` |
