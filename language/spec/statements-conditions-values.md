@@ -11,6 +11,13 @@
 - A statement after a `return`, or after a `switch` that always returns, is an error: `unreachable statement`.
 - A function must return on every path. A body that can end without a return is an error: `every path must return something; end the function with a return`.
 - A function returns something on every path: a string, a template, or a reference to another function. `return;` with no value is an error.
+- A boolean `const` names a condition. Its form is `const name = <condition>;`. The `: boolean` annotation is optional.
+  - Only a function body can hold one. A top-level `const` is an error.
+  - It has no `await`. The answer form `const x: T = await request(...)` is unchanged.
+  - The name is a boolean for the rest of its block. The walk evaluates it. The walk never asks it.
+  - These are errors: a duplicate name, a name that shadows a parameter or another const, a use before the declaration, and a value that is not boolean.
+  - An unused const is a warning.
+  - A doc comment before the const is allowed. The graph shows it as the label of the decision.
 
 ## 6. Conditions
 
@@ -19,6 +26,14 @@
 - A `string` parameter, or a `string` field of a struct answer, cannot be read by a condition or a switch (section 4, Inputs). A `boolean` or union field of a struct answer (`pick.task`) is used like a boolean or union answer.
 - `!`, `&&`, `||` combine conditions. `!` binds tightest, then `&&`, then `||`. Parentheses group.
 - Evaluation of `&&` and `||` stops early when the result is known.
+- An `if` condition and a boolean const value have at most 2 operands. An operand is a boolean parameter or a comparison. `!` does not count.
+  - Going over the limit is a warning for now. A later release makes it an error.
+  - Long conditions use named consts. Rewrite `if (ready && !blocked && kind === "bug")` like this:
+
+```
+const canStart = ready && !blocked;
+if (canStart && kind === "bug") {
+```
 
 ## 7. Values
 
