@@ -71,6 +71,9 @@ When a file has a syntax error, only that error is reported for the file. It is 
 | A field of a struct answer is not in the struct (`` `z` is not a field of `Pick`; fields are pr, task ``), or the answer itself is read as a value (`` `pick` is a struct answer; read one of its fields, like `pick.field` ``) |
 | An answer name clashes with a parameter or another answer (`duplicate name`) |
 | An answer is used before its declaration (`` `x` is used before it is declared ``) |
+| A top-level `const` gives the parser error ``expected `export default function`, found reserved word `const` `` (it reuses the existing parser error) |
+| A boolean const value that reads a `string` input gives ``` `name` is a string input; a condition cannot read it ``` (it reuses the existing condition error, since the const value is a condition) |
+| A boolean const name clashes with a parameter (`` `x` shadows a parameter; pick another name ``) or with another name (`duplicate name`, with the name) |
 | The process root has no `main.rein` (`project has no main.rein; it is the agent's entry point`). It is reported on `main.rein`, at 1:1. A step reports it only when its entry is missing too |
 | A hand-off reaches, inside another program, a program that is not installed or a function that the program does not have (`` `@b/main` hands off to `@c/main`: unknown program `c`; run `rein list` to list programs, or `rein install -g c` to install it ``). It is reported on the function of this project that starts the hand-off, at 1:1 |
 
@@ -79,6 +82,8 @@ When a file has a syntax error, only that error is reported for the file. It is 
 | Rule |
 | --- |
 | A parameter is declared but never used |
+| A boolean const is never used (`unused const `x``) |
+| A condition, or a boolean const value, has more than 2 operands (`this condition has N operands; the limit is 2. Name a part of it with a const, ...`) |
 | A hand-off or an `await` leaves a `boolean` or union parameter of the target out (`` missing argument `ci` in call to `@./merge`; write `ci=value` ``). The target asks the agent for it (section 4, Inputs) |
 | An inline struct is not the parameter of the function in its file (`unused struct`) |
 | An `async` function has no `await` |
