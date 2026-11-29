@@ -39,15 +39,17 @@ Claude Code and Codex call tools. They cannot keep a stdin open across tool call
 | --- | --- | --- |
 | `rein_programs` | none | Each program: name, description, path, scope, and `first_step`. |
 | `rein_show` | `name` | The program source. |
-| `rein_start` | `name` | The first step, with `run`, the run id. |
-| `rein_answer` | `run_id`, `value` | The next step. A wrong value returns an error step. The run stays alive and waits on the same key. |
-| `rein_status` | `run_id` | The step the run waits on, with its trace and the answers so far. |
+| `rein_start` | `name`, `inputs`, `verbose` | The first step, with `run`, the run id. |
+| `rein_answer` | `run_id`, `value`, `verbose` | The next step. A wrong value returns an error step. The run stays alive and waits on the same key. |
+| `rein_status` | `run_id`, `verbose` | The step the run waits on. With `verbose`, also its trace and the answers so far. |
 | `rein_stop` | `run_id` | `{"run": ..., "stopped": true}`. The host forgets the run. |
 | `rein_list` | none | The live runs, each with its current step. |
 
 - A step has the same shape as a `rein step` response, plus `run`.
 - `rein_answer` answers the key the run waits on. The agent sends only the value.
-- An unknown run id is a tool error.
+- An unknown run id gives an MCP error (`isError`). `rein_answer` does this too.
+- A step has no `answers` and no `trace` by default. They grow with each step. Pass `verbose: true` to `rein_start`, `rein_answer` or `rein_status` to get them. The CLI commands `rein start`, `rein answer` and `rein status` take `--verbose`.
+- When the `rein` binary is replaced on disk while `rein serve --mcp` runs, each tool result gets a second text item. It starts with `notice:` and tells the agent to reconnect the MCP server. The first item does not change.
 - A program whose hand-offs reach a program that is not installed does not start. `rein_start`, and the `first_step` of `rein_programs`, give an error step. It names each missing program, the function that references it, and `rein install -g <name>`. The agent learns it before the first answer, not when the run reaches the hand-off.
 - Runs live until `rein_stop` or until the host exits. A run is not saved to disk, so it does not resume after a crash.
 
@@ -65,16 +67,18 @@ This is real output. A small Python client spoke JSON-RPC to `rein serve --mcp` 
 >> {"jsonrpc": "2.0", "method": "tools/list", "id": 2}
 << tools: ['rein_answer', 'rein_list', 'rein_programs', 'rein_show', 'rein_start', 'rein_status', 'rein_stop']
 >> tools/call rein_start {"name": "support-ticket"}
-<< {"answers":{},"description":"Is the customer on the VIP plan?","function":"main","key":"main.vip","kind":"question","name":"vip","options":null,"run":"run-1","trace":["main"],"type":"boolean","version":1}
+<< {"description":"Is the customer on the VIP plan?","function":"main","key":"main.vip","kind":"question","name":"vip","options":null,"run":"run-1","type":"boolean","version":1}
 >> tools/call rein_answer {"run_id": "run-1", "value": "maybe"}
-<< {"answers":{"main.vip":"maybe"},"diagnostics":[],"key":"main.vip","kind":"error","message":"invalid value `maybe` for `vip`; expected true, false, yes or no","run":"run-1","trace":[],"version":1}
+<< {"diagnostics":[],"key":"main.vip","kind":"error","message":"invalid value `maybe` for `vip`; expected true, false, yes or no","run":"run-1","version":1}
 >> tools/call rein_answer {"run_id": "run-1", "value": "no"}
-<< {"answers":{"main.vip":"no"},"description":"What category best fits the ticket?","function":"main","key":"main.category","kind":"question","name":"category","options":["billing","account","how_to"],"run":"run-1","trace":["main"],"type":"union","version":1}
+<< {"description":"What category best fits the ticket?","function":"main","key":"main.category","kind":"question","name":"category","options":["billing","account","how_to"],"run":"run-1","type":"union","version":1}
 >> tools/call rein_answer {"run_id": "run-1", "value": "how_to"}
-<< {"answers":{"main.category":"how_to","main.vip":"no"},"description":"Did you find a help article that answers the question?","function":"faq","key":"faq.article_found","kind":"question",...,"run":"run-1","trace":["main","faq"],...}
+<< {"description":"Did you find a help article that answers the question?","function":"faq","key":"faq.article_found","kind":"question",...,"run":"run-1",...}
 >> tools/call rein_answer {"run_id": "run-1", "value": "yes"}
 << {...,"instruction":"Reply with the help article link and ask the customer if it solved the problem.","key":"faq.solved","kind":"request",...,"run":"run-1",...}
 >> tools/call rein_answer {"run_id": "run-1", "value": "yes"}
+<< {"instruction":"Close the ticket as solved.","kind":"done","run":"run-1","version":1}
+>> tools/call rein_status {"run_id": "run-1", "verbose": true}
 << {"answers":{"faq.article_found":"yes","faq.solved":"yes","main.category":"how_to","main.vip":"no"},"instruction":"Close the ticket as solved.","kind":"done","run":"run-1","trace":["main","faq"],"version":1}
 >> tools/call rein_stop {"run_id": "run-1"}
 << {"run":"run-1","stopped":true}
