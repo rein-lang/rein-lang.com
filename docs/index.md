@@ -121,4 +121,4 @@ Examples: [merge-pr](/examples/merge-pr), [incident-triage](/examples/incident-t
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/rein-lang/rein-lang.com/blob/main/LICENSE).

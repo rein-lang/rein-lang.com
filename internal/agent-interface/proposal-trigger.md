@@ -39,4 +39,4 @@ Reasons:
 - The context cost is zero until the gate fires.
 - The gate works for every session that makes the tool call.
 
-A limit: the hook must answer with a denial or with nothing. An approval skips the user's permission prompt. The comment at the top of [hook.rs](../../crates/rein/src/hook.rs) gives this reason.
+A limit: the hook must answer with a denial or with nothing. An approval skips the user's permission prompt. The comment at the top of [hook.rs](https://github.com/rein-lang/rein/blob/main/crates/rein/src/hook.rs) gives this reason.

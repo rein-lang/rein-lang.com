@@ -14,7 +14,7 @@ A Rein program is a running app. The agent finds it by name, starts it, and answ
 
 ## Programs are named apps
 
-Programs are named apps. To install, list, and remove them, see [Install a program](docs/install-programs.md).
+Programs are named apps. To install, list, and remove them, see [Install a program](../docs/install-programs.md).
 
 - `rein run <name>` starts the program from any directory.
 
@@ -22,9 +22,9 @@ Programs are named apps. To install, list, and remove them, see [Install a progr
 
 An agent can write a program, then use it:
 
-1. The agent writes a program folder with a `main.rein` and a manifest. The [install page](docs/install-programs.md) describes the manifest.
+1. The agent writes a program folder with a `main.rein` and a manifest. The [install page](../docs/install-programs.md) describes the manifest.
 2. The agent runs `rein check <folder>`.
-3. The agent installs the folder as described in [Install a program](docs/install-programs.md).
+3. The agent installs the folder as described in [Install a program](../docs/install-programs.md).
 4. The agent, or another agent, starts it with `rein_start` or `rein run <name>`.
 
 This is why programs are visible files. An agent reads and writes visible files with its normal tools. It does not need to know about a dot-folder. `rein show` gives an agent the source of any installed program, so it can read a program before it changes or copies it.
@@ -141,7 +141,7 @@ The test `crates/rein/tests/run_struct.rs` runs this walk.
 
 With `--json`, the same run prints one JSON step per line. The test `run_json_lines_walks_to_done_and_survives_a_bad_answer` in `crates/rein/tests/step.rs` checks it.
 
-After you install `support-ticket` ([Install a program](docs/install-programs.md)), it starts by name from any directory:
+After you install `support-ticket` ([Install a program](../docs/install-programs.md)), it starts by name from any directory:
 
 ```text
 $ cd /some/other/dir
