@@ -1,6 +1,6 @@
 ---
 title: "Rein examples"
-description: "Read and run example Rein processes: incident triage, pull request merge and review, support tickets, priority work, and two published programs."
+description: "Read and run example Rein processes: incident triage, pull request merge and review, support tickets, priority work, and three published programs."
 ---
 
 # Examples
@@ -17,6 +17,7 @@ A published program lives in its own repo. Install it with `rein install -g`:
 
 - [logo-creation](/examples/logo-creation): Create a logo for a project. Shows bundled scripts and a script as a gate.
 - [vscode-extension](/examples/vscode-extension): Ship a VS Code extension to the Marketplace. Shows a resumable process and hand-offs to other programs.
+- [skill-to-rein](/examples/skill-to-rein): Convert an agent skill to a Rein program. Shows `rein check` as a gate.
 
 Clone [rein-lang/examples](https://github.com/rein-lang/examples), and run `rein list` from its folder to list them. Then run one by name. See [Install a program](docs/install-programs.md):
 
