@@ -173,6 +173,7 @@ const config = withMermaid(
             { text: 'priority-work', link: '/examples/priority-work' },
             { text: 'logo-creation', link: '/examples/logo-creation' },
             { text: 'vscode-extension', link: '/examples/vscode-extension' },
+            { text: 'skill-to-rein', link: '/examples/skill-to-rein' },
           ],
         },
         {

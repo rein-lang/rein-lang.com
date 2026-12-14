@@ -45,9 +45,10 @@ Claude Code and Codex call tools. They cannot keep a stdin open across tool call
 | `rein_stop` | `run_id` | `{"run": ..., "stopped": true}`. The host forgets the run. |
 | `rein_list` | none | The live runs, each with its current step. |
 
-- A step has the same shape as a `rein step` response, plus `run`.
+- A step has the same shape as a `rein step` response, plus `run`, but without `answers` and `trace` unless `verbose` is true.
+- `inputs` is an object of the program's string, format, schema and string-literal union input values, by name, such as `{"repo": "rein-lang/rein"}`. Give them once to `rein_start`. The run keeps them.
 - `rein_answer` answers the key the run waits on. The agent sends only the value.
-- An unknown run id gives an MCP error (`isError`). `rein_answer` does this too.
+- An unknown run id gives an MCP error (`isError`) from `rein_answer`, `rein_status` and `rein_stop`. `rein_answer` and `rein_status` also give one when the program changed since the run started. `rein_answer` also gives one when the run has ended. A wrong value is not an MCP error: it is an error step, as the table says.
 - A step has no `answers` and no `trace` by default. They grow with each step. Pass `verbose: true` to `rein_start`, `rein_answer` or `rein_status` to get them. The CLI commands `rein start`, `rein answer` and `rein status` take `--verbose`.
 - When the `rein` binary is replaced on disk while `rein serve --mcp` runs, each tool result gets a second text item. It starts with `notice:` and tells the agent to reconnect the MCP server. The first item does not change.
 - A program whose hand-offs reach a program that is not installed does not start. `rein_start`, and the `first_step` of `rein_programs`, give an error step. It names each missing program, the function that references it, and `rein install -g <name>`. The agent learns it before the first answer, not when the run reaches the hand-off.
