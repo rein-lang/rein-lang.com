@@ -69,11 +69,12 @@ When a file has a syntax error, only that error is reported for the file. It is 
 | An answer is a `string` (``a `string` answer is not allowed; answer a struct with a `string` field``) |
 | A struct answer names a struct that does not exist (`` cannot find struct `X` ``) |
 | A field of a struct answer is not in the struct (`` `z` is not a field of `Pick`; fields are pr, task ``), or the answer itself is read as a value (`` `pick` is a struct answer; read one of its fields, like `pick.field` ``) |
-| An answer name clashes with a parameter or another answer (`duplicate name`) |
-| An answer is used before its declaration (`` `x` is used before it is declared ``) |
+| An answer name clashes with a parameter or another answer (`` duplicate name `x` ``) |
+| An answer or a boolean const is used before its declaration (`` `x` is used before it is declared ``) |
 | A top-level `const` gives the parser error ``expected `export default function`, found reserved word `const` `` (it reuses the existing parser error) |
-| A boolean const value that reads a `string` input gives ``` `name` is a string input; a condition cannot read it ``` (it reuses the existing condition error, since the const value is a condition) |
-| A boolean const name clashes with a parameter (`` `x` shadows a parameter; pick another name ``) or with another name (`duplicate name`, with the name) |
+| A boolean const value that reads a `string` input gives `` `name` is a string input; a condition cannot read it `` (it reuses the existing condition error, since the const value is a condition) |
+| A boolean const value that reads a union bare, with no comparison, gives `` union parameter `kind` needs a comparison, like `kind === "..."` `` (the same error as in an `if`) |
+| A boolean const name clashes with a parameter (`` `x` shadows a parameter; pick another name ``) or with an answer or another const (`` duplicate name `x` ``). An answer that clashes with a parameter gives `duplicate name`, not the shadow text |
 | The process root has no `main.rein` (`project has no main.rein; it is the agent's entry point`). It is reported on `main.rein`, at 1:1. A step reports it only when its entry is missing too |
 | A hand-off reaches, inside another program, a program that is not installed or a function that the program does not have (`` `@b/main` hands off to `@c/main`: unknown program `c`; run `rein list` to list programs, or `rein install -g c` to install it ``). It is reported on the function of this project that starts the hand-off, at 1:1 |
 
