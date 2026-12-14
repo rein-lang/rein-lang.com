@@ -158,11 +158,19 @@ Skills and programs work well in one project. The rule is: decisions go to progr
 
 You do not need to replace your skills. Start with one skill that has many branches.
 
+## Convert a skill
+
+The [skill-to-rein](/examples/skill-to-rein) program does the split for you. It reads a skill, moves the steps and decisions to a new program, and checks the program with `rein check`. The knowledge stays in the skill.
+
+```sh
+rein step skill-to-rein --input skill=<skill folder> --input folder=<new folder>
+```
+
 ## Try it
 
 1. Install the CLI. See [Getting started](/getting-started).
 2. Run an example to see how a program feels. See [support-ticket](/examples/support-ticket).
-3. Take one skill that has branches. Write each "if" as a typed input, as in the program above.
+3. Take one skill that has branches. Write each "if" as a typed input, as in the program above, or run [skill-to-rein](/examples/skill-to-rein).
 4. Run `rein check` on the program. Then open it with `rein debug` and try each path.
 5. Connect your agent with `rein serve --mcp`. See [Agent interface](/reference/interface).
 
