@@ -17,7 +17,7 @@
   - The name is a boolean for the rest of its block. The walk evaluates it. The walk never asks it.
   - These are errors: a duplicate name, a name that shadows a parameter, an answer or another const, a use before the declaration, and a value that is not boolean.
   - An unused const is a warning.
-  - A doc comment before the const is allowed. The graph shows it as the label of the decision.
+  - A doc comment before the const is allowed. `rein graph` draws an `if` on the const as a `condition` node. The doc comment is the first line of its label, above `name: boolean` (section 10, CLI).
 
 ## 6. Conditions
 
