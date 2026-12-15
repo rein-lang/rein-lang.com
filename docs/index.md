@@ -30,6 +30,7 @@ interface Input {
   ci: "green" | "red" | "pending";
 }
 
+@timeout("10m")
 /**
  * Decide whether a pull request can be merged.
  */

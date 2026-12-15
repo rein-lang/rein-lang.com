@@ -43,6 +43,7 @@ interface Input {
   ci: "green" | "red" | "pending";
 }
 
+@timeout("10m")
 /**
  * Merge the pull request when it is ready.
  */
@@ -59,6 +60,7 @@ interface Input {
   ci: "green" | "red" | "pending";
 }
 
+@timeout("10m")
 /**
  * Merge the pull request when CI is green.
  */
