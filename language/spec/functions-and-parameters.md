@@ -10,6 +10,19 @@
 - A function has at most 40 lines. Its lines run from the `export default` line to its closing `}`, both included. Every line counts, blank and comment lines too. The doc comment above the function and any `interface` outside those lines do not count.
 - A program sets another limit with `maxFunctionLines` in its `rein.json`: a positive integer, such as `"maxFunctionLines": 60`. A `.struct.rein` file is not a function, so the limit does not apply to it.
 
+### Timeouts
+
+- `@timeout("10m")` sets the function budget. It sits above the function doc comment, on its own line.
+- A function has at most one `@timeout`. It is allowed on any function.
+- `main` must have `@timeout`. A `main` without it gives a warning now, and an error in a later release.
+- `@timeout(0)` means no limit.
+- A duration uses the `humantime` style: `30s`, `10m`, `1h30m`, `2d`, `1w`. The units are `s`, `m` or `min`, `h`, `d` and `w`.
+- The clock is wall clock. It starts when the run starts and never pauses. Waits on CI, owner answers and hand-offs all count.
+- A deadline is fixed when the run starts. Nothing extends it.
+- The function budget starts at the first step that enters the function. Each call gets a fresh clock.
+- A hand-off child has the earlier of its own budget and the caller's deadline. Nested deadlines take the minimum.
+- `--timeout` and `REIN_TIMEOUT` override the `main` budget (section 10, CLI).
+
 ### Doc comments
 
 Rein has four kinds of doc comment. Each one holds only its own text.
@@ -58,8 +71,8 @@ Parsing rules, for each doc block:
 - The parameter is a scalar or a struct.
 - A scalar parameter is `name: type`. The type is `boolean`, a union of strings, `string`, or a format or schema type (see Format and schema types).
 - `boolean` is true or false. A union is one of its string members. It needs at least 2 unique, non-empty members. A leading `|` is allowed.
+- The agent answers a `boolean` or union parameter, unless the caller passes its value (section 4, Inputs).
 - `string` is text. It is an input: the caller passes its value, and the agent is never asked for it (section 4, Inputs). A format or schema type is an input in the same way.
-- A call passes every parameter, of any type, by name (section 4, Inputs). The entry function asks the agent for its `boolean` and union parameters.
 - A struct parameter is destructured: `{ a, b }: Name`. The braces name every field of the struct, each one once. The body reads each field by its name, as it reads a scalar parameter.
 - Errors on the braces: `` `z` is not a field of `Name`; fields are a, b ``, `` destructure every field of `Name`; missing: `b` ``, and `` `a` is destructured twice ``.
 - In the rest of this reference, a parameter is the scalar parameter or a field of the struct parameter. Its name is unique within the function. Answer keys, `--set`, `--input`, `rein describe` and the graph use the field names.
