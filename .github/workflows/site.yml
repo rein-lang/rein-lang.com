@@ -65,11 +65,14 @@ jobs:
       - name: Read the install command from Getting started
         id: install
         run: echo "command=$(grep -m1 '^cargo install rein' docs/getting-started.md)" >> "$GITHUB_OUTPUT"
+      - id: week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      # shortcut: cache refreshes weekly, upgrade: read the crates.io version
       - uses: actions/cache@v4
         id: rein
         with:
           path: ~/.cargo/bin/rein
-          key: rein-${{ runner.os }}-${{ hashFiles('docs/getting-started.md') }}
+          key: rein-${{ runner.os }}-${{ steps.week.outputs.week }}-${{ hashFiles('docs/getting-started.md') }}
       - name: Install rein as Getting started says
         if: steps.rein.outputs.cache-hit != 'true'
         run: ${{ steps.install.outputs.command }}

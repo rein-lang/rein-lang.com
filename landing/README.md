@@ -31,7 +31,7 @@ The use-case pages come from `src/data/useCases.ts`. The process diagrams come f
 
 `/docs/` is the VitePress site in `../docs`. CI builds both and serves the docs under `/docs/`.
 
-## Alpha rule
+## Content rule
 
 The site shows no code, syntax, keywords as code, file contents or CLI output. Explain concepts with copy and abstract visuals only. Do not add code samples to the pages.
 

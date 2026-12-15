@@ -1,6 +1,6 @@
 # Agent interface
 
-Status: proof of concept.
+Status: beta.
 
 A Rein program is a running app. The agent finds it by name, starts it, and answers it step by step. The program keeps its state while it runs. The agent does not resend earlier answers.
 
