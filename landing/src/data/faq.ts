@@ -22,7 +22,7 @@ export const faqs: Faq[] = [
     question: "How is a Rein program different from a skill?",
     answer:
       "A skill is a manual. The agent reads all of it and decides each step itself. A Rein program is an app. It asks the agent one question at a time and gives the next step, so no step is skipped. Most projects use both: a program step can name a skill to use.",
-    link: { href: "/docs/rein-vs-skills", label: "Compare Rein and skills" },
+    link: { href: "/docs/rein-vs-skills", label: "Skills are manuals, programs are apps" },
   },
   {
     question: "How does my agent find my programs?",

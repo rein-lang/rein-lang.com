@@ -14,7 +14,7 @@ Skills and Rein programs both use progressive disclosure. They differ in two thi
 - **The unit.** A skill shows a file. A Rein program shows a step.
 - **Who decides.** With a skill, the agent decides what to open. With Rein, the program decides what to show.
 
-This page shows where the skill model stops, and what Rein does there. It does not say that skills are bad. For knowledge, a skill is still the more suitable tool. See [Rein and skills](/rein-vs-skills).
+This page shows where the skill model stops, and what Rein does there. It does not say that skills are bad. For knowledge, a skill is still the more suitable tool. See [Skills are manuals, programs are apps](/rein-vs-skills).
 
 ## How a skill discloses
 
