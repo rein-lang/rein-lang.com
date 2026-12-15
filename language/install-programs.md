@@ -99,7 +99,7 @@ A program package uses `package.json`, as a VS Code extension does. It has these
 ```
 
 - Rein reads `name`, `version`, `description` and `engines.rein`. Other fields are npm's.
-- Rein reads `^x.y.z` and `x.y.z` ranges in `engines.rein`. `rein list -l` warns about a program when the running rein does not hold one. Other range forms are not checked yet.
+- Rein reads `^x.y.z` and `x.y.z` ranges in `engines.rein`. `rein list -l` warns about a program when the running rein does not hold one. Other range forms are not checked.
 
 ## Bundle scripts
 
