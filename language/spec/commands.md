@@ -75,7 +75,7 @@ Each run prints one of these objects:
 {"kind":"request","instruction":"...","response":{"name":"...","type":"boolean|union","options":["..."],"description":"..."}}
 ```
 
-`options` appears only for `union` inputs. A boolean input has `"type":"boolean"`. A union input has `"type":"union"`, and its members are in `options`. A format type input has the JSON name of its type, such as `"type":"iri"`. A schema type input has `"type":"string"` and a `"schema"` key ([Format and schema types](format-and-schema-types.md)).
+`options` appears only for `union` inputs. A boolean input has `"type":"boolean"`. A union input has `"type":"union"`, and its members are in `options`. A `string` input has `"type":"string"`: `rein eval` runs one function with no caller, so a missing `string` parameter is a `need_input`. Give it with `--set`. `rein step` never asks for one (section 11). A format type input has the JSON name of its type, such as `"type":"iri"`. A schema type input has `"type":"string"` and a `"schema"` key ([Format and schema types](format-and-schema-types.md)).
 
 ### `rein describe` output
 
