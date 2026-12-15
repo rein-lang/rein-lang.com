@@ -1,6 +1,6 @@
 # Decisions
 
-Status: beta.
+Status: proof of concept.
 Language rules live in [spec.md](../language/spec.md). This file holds the reasons and the open work.
 
 ## Facts from the owner
