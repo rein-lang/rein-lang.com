@@ -116,13 +116,6 @@ a:hover {
   fill: var(--line);
 }
 
-/* Concept diagram ("Rein flips it"): large labels, so they stay readable at 390px. */
-.turn-title {
-  fill: var(--text);
-  font-size: 52px;
-  font-weight: 600;
-}
-
 .flow-pill {
   fill: var(--surface);
   stroke: var(--line);
