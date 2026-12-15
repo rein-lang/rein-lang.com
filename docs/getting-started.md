@@ -8,7 +8,7 @@ Rein programs are apps for AI agents. This page installs the `rein` command, the
 
 ## Install the CLI
 
-Install the binary from a release tag:
+Install the binary from crates.io:
 
 ```sh
 cargo install rein --locked
