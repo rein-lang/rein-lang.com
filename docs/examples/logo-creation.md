@@ -43,19 +43,22 @@ The scripts need `rsvg-convert`, ImageMagick 7 (`magick`) and `xmllint`.
 
 ## Graph
 
+The decision graph, from `rein graph logo-creation --refs`:
+
 ```mermaid
 flowchart TD
-    M["main"] -- "no brief yet" --> B["write_brief"]
-    M -- "brief exists" --> C["draw_concepts"]
-    B -- "no logo, or user wants a new one" --> C
-    B -- "user keeps the logo" --> K["done"]
-    B -- "brief not written" --> Q["ask the user"]
-    C -- "drawn and checked" --> P["draw_concepts/pick"]
-    C -- "concepts not drawn" --> Q
-    C -- "concepts still fail check-svg.sh" --> Q
-    P -- "picked 1, 2 or 3" --> S["draw_concepts/pick/save"]
-    P -- "none of them" --> F["write feedback, start again"]
-    F -.-> M
+    f0[["draw_concepts(project)"]]
+    f1[["draw_concepts/pick(project)"]]
+    f2[["draw_concepts/pick/refine(project, n)"]]
+    f3[["draw_concepts/pick/save(project, svg)"]]
+    f4(["main(project)"])
+    f5[["write_brief(project)"]]
+    f0 --> f1
+    f1 -.-> f2
+    f1 --> f3
+    f4 --> f0
+    f4 --> f5
+    f5 --> f0
 ```
 
 ## Source
