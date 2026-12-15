@@ -5,7 +5,7 @@ description: "Rein programs are apps for AI agents. The agent answers one questi
 
 # Rein
 
-Status: proof of concept. Syntax can still change.
+Status: beta. Syntax can still change.
 
 Give your agent apps, not manuals. A Rein program opens for the agent, asks one question, and waits for the answer. Then it gives the next step. The agent cannot skip a step, and the program keeps track of where the agent is. The same answers lead to the same step, for every agent and every run.
 
