@@ -21,4 +21,4 @@ To serve the programs to an agent over MCP, run `rein serve --mcp`. See [CLI: se
 rein watch
 ```
 
-`rein watch` serves a page on `127.0.0.1`. It refreshes every 2 seconds. The page shows the agents that use Rein now, their answers, and the step each run waits on. It reads the run logs and changes nothing. Use `--no-open` to skip the browser, and `--port <PORT>` to pick the port.
+For what the page shows and its options, see [CLI: graph, debug, watch](/reference/cli-inspect#rein-watch).
