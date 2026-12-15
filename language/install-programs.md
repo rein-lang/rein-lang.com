@@ -105,7 +105,7 @@ A program package uses `package.json`, as a VS Code extension does. It has these
 
 A program package can ship scripts with its `.rein` files. Put shell commands in those scripts. Do not put them in a `request(...)` text or in a `/** */` doc comment.
 
-- Put each script next to the `.rein` file that runs it, in the same folder. A script that `pick/no_patch.rein` runs goes in `pick/`. A script that more than one `.rein` file runs goes in the nearest folder that holds all of them.
+- Put each script next to the `.rein` file that runs it, in the same folder. A script that `pick/no_patch.rein` runs goes in `pick/`. A script that more than one `.rein` file runs goes in the nearest folder that holds all of them. For example, `check-svg.sh` goes in the top folder when `draw_concepts.rein` and `draw_concepts/pick.rein` both run it.
 - Put the test of a script next to the script. Name it after the script with `.test` before the extension: `pick/no-patch-facts.sh` and `pick/no-patch-facts.test.sh`.
 - Do not make a `scripts/` or `tests/` folder. Files that work together stay together, so a person or an agent sees which files belong to a step from the folder alone.
 - List the scripts in `files`, and leave the tests out. For a registry, tarball or git install, pnpm keeps only the files that `files` lists. A local folder install links the whole folder. Either way, the executable bit stays.
