@@ -1,6 +1,6 @@
 ---
 title: "Skills are manuals, programs are apps"
-description: "Skills are manuals, and Rein programs are apps for AI agents. See when each one fits, one task written both ways, and how to use them together."
+description: "Skills are manuals, and Rein programs are apps. See when each one fits, one task written both ways, and how to use them together."
 ---
 
 # Skills are manuals, programs are apps
