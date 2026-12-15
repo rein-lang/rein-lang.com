@@ -174,6 +174,6 @@ The three work together. The process gives the order. A step names the skill or 
 
 ## Read next
 
-- [Rein and skills](/rein-vs-skills): Rein compared with free text.
+- [Skills are manuals, programs are apps](/rein-vs-skills): Rein compared with free text.
 - [Progressive disclosure](/progressive-disclosure): how the agent gets one step at a time.
 - [Getting started](/getting-started): write a first process.
