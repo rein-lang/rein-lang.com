@@ -125,7 +125,7 @@ After that answer, the callee ends with text. The caller then asks for its own a
 
 Do not copy a sub-flow. Copies usually exist only because their last step differs. A call with return lets each caller choose its own next step, so one shared function replaces the copies.
 
-The shared function returns one plain word for each outcome, and it should hold at least one `request`. When an import awaits a function with no request, the call still runs, and `rein check` warns that `async` has no `await`. Awaiting a template is an error: `` `@./reply` is a template; only a function can be awaited ``. A template is a function whose body is one `return` of a template literal.
+The shared function returns one plain word for each outcome, and it should hold at least one `request`. When an import awaits a function with no request, the call still runs, and `rein check` warns that `async` has no `await`. A function whose body is only one `return` of a template literal is a template. Awaiting a template is an error: `` `@./reply` is a template; only a function can be awaited ``.
 
 `release.rein` chooses its own next step after the same `sync` function:
 
@@ -164,7 +164,7 @@ Keep the nesting shallow and the `const` names short, so keys stay short. Do not
 
 Every `return` ends the run. Return text only when the work of this run is done. When another question follows, ask it with a request in the same run. An early end costs a full replay: the next run asks every earlier question again.
 
-Before, the run ends with an instruction, and the test question never comes:
+Do not write this. Before, the run ends with an instruction, and the test question never comes:
 
 ```ts
 /** Fix the branch of one pull request. */
