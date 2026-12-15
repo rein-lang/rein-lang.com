@@ -47,6 +47,6 @@ Helpful errors from the parser:
 | `x: Name` or `x: @./name` as a parameter | `` a struct parameter is destructured: write `{ field, ... }: Name` `` |
 | a doc comment before a struct parameter | `` a struct parameter has no doc comment; document each field in its `interface` `` |
 | `await` of a name other than `request` or an import | ``only `request` or an imported program can be awaited`` |
-| `await` outside a `const` answer, such as `await @./x;` or `return await @./x;` | `` `await` gives an answer; import the program, then write `/** question */ const name: Type = await program(...);`, then read `name` `` |
+| `await` outside a `const` answer, such as `await fix;` or `return await fix;` | `` `await` gives an answer; import the program, then write `/** question */ const name: Type = await program(...);`, then read `name` `` |
 | a bare name as a return value | `expected a string, a template literal, or a reference like `@./path`` |
 | a second `export default function` | `expected end of file ...; a file holds one `export default function`` |
