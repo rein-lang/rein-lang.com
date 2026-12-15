@@ -45,6 +45,7 @@ interface Ticket {
   vip: boolean;
 }
 
+@timeout("10m")
 /**
  * Route a new support ticket to the right handling.
  */

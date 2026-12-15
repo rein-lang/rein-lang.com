@@ -33,6 +33,7 @@ export default interface Message {
 ```ts
 import { Message } from "../message.struct";
 
+@timeout("10m")
 /**
  * Tell the customer what happens next, in one sentence.
  */
