@@ -5,6 +5,8 @@ A complete sample is a `rein` or `ts` code block with `export default function`.
 A sample is one file of a larger flow, so a message about a file that the
 sample does not show is not a failure. Each other error or warning is.
 
+Also fails when a site page links to internal/, which holds internal notes only.
+
 Usage: check-samples.py   (from the repo root, with `rein` on PATH)
 """
 import glob
@@ -45,6 +47,13 @@ for path in files:
                 continue
             failures += 1
             print(f"{path}:{line}: {message.split('main.rein:', 1)[-1]}")
+
+# A site page must not link to internal/. Matches markdown links, href attributes and reference definitions.
+for path in files + sorted(glob.glob("landing/src/pages/**/*.astro", recursive=True)):
+    for number, line in enumerate(open(path, encoding="utf8"), 1):
+        if re.search(r"(\]\(|href=[\"']|^\[[^\]]*\]:\s*)[^)\"'\s]*internal/", line):
+            failures += 1
+            print(f"{path}:{number}: links to internal/: {line.strip()}")
 
 print(f"{samples} samples, {failures} failures")
 sys.exit(1 if failures else 0)
