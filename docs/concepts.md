@@ -17,7 +17,7 @@ flowchart TD
 
 ## A program is an app
 
-A Rein program is an app for an AI agent. The agent opens the program. The program asks one question. The agent answers, and the program gives the next step. The agent cannot skip a step.
+The agent opens the program. The program asks one question. The agent answers, and the program gives the next step. The agent cannot skip a step.
 
 Four words cover the model:
 
