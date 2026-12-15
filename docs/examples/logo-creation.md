@@ -20,8 +20,8 @@ The agent writes a brief, and a subagent draws three SVG concepts. A script chec
 | `main.rein` | `main` | Entry point. Resumes from `.logo/brief.md` when an earlier run wrote it. |
 | `write_brief.rein` | `write_brief` | Reads the project and writes the brief. Asks before it replaces a logo. |
 | `draw_concepts.rein` | `draw_concepts` | A subagent draws three concepts. `check-svg.sh` checks them. |
-| `draw_concepts/pick.rein` | `draw_concepts/pick` | `preview.sh` renders the concepts. The user picks one. |
-| `draw_concepts/pick/save.rein` | `draw_concepts/pick/save` | `export.sh` saves the logo files. |
+| `draw_concepts/pick.rein` | `draw_concepts/pick` | `draw_concepts/preview.sh` renders the concepts. `draw_concepts/mockup.sh` shows them in place. The user picks one. |
+| `draw_concepts/pick/save.rein` | `draw_concepts/pick/save` | `draw_concepts/pick/export.sh` saves the logo files. |
 
 ## What it shows
 
