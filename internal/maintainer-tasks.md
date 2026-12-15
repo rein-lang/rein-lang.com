@@ -4,8 +4,7 @@ Work for the people who build Rein. Users see the plan for them on the site page
 
 ## Before rein 0.2.0 (2026-12-19)
 
-- Migrate each example program with `rein migrate imports`.
-- Migrate each Rein program repo with `rein migrate imports`, and add `rein check --deny-deprecated` to its CI.
+- Migrate the example programs and each Rein program repo. The steps are in [the roadmap](../language/roadmap.md).
 
 ## Research
 
