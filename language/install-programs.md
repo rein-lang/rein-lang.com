@@ -114,7 +114,7 @@ A program package can ship scripts with its `.rein` files. Put shell commands in
 - The agent finds the program's folder with `rein list -l <name>`. The path is a column of the output. `rein list --json <name>` gives it as `path`. Rein sets no environment variable for this folder. The agent looks it up this way.
 - The agent learns `<name>` from the step response. At top level, it is the name given to `rein run` or `rein step --flow`. In a hand-off or a call, it is the `@name/` prefix of `function` and of the entries in `trace`, such as `@pr-handling/main`. With an alias install, the alias is the name, not the `name` field in `package.json`. So do not write the package name into the request text. Say "this program's folder" and let the agent find the name.
 - These scripts are not npm lifecycle scripts. `--ignore-scripts` does not affect them. The agent runs them when a step tells it to.
-- Security: bundled scripts run with the agent's rights, and `--ignore-scripts` does not protect against them. Review a third-party program's bundled scripts before you install it.
+- Security: bundled scripts run with the agent's rights, and `--ignore-scripts` does not protect against them. Before you install a third-party program, read each script listed in `files` in its `package.json`. Check what it reads, writes and runs. Install from a tag, such as `github:owner/repo#v1.2.0`.
 
 ```json
 {
