@@ -15,7 +15,7 @@ cargo install rein --locked
 rein --version
 ```
 
-The current release is 0.1.6.
+The current release is on the [latest release page](https://github.com/rein-lang/rein/releases/latest).
 
 If you do not want to install it, clone [rein-lang/rein](https://github.com/rein-lang/rein) and run it from that folder with `cargo run -p rein -- <command>`.
 
