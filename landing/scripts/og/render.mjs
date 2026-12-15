@@ -1,11 +1,11 @@
-// Run: node scripts/og/render.mjs (needs the playwright package; writes landing/public/og.png).
+// Run: node landing/scripts/og/render.mjs (needs the playwright package; writes landing/public/og.png).
 import { chromium } from 'playwright'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { dirname, resolve } from 'node:path'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const source = pathToFileURL(resolve(here, 'og.html')).href
-const output = resolve(here, '../../landing/public/og.png')
+const output = resolve(here, '../../public/og.png')
 
 const browser = await chromium.launch()
 try {
