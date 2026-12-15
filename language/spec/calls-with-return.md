@@ -16,6 +16,7 @@ interface Projects {
   none: boolean;
 }
 
+@timeout("10m")
 /** Work on the high priority projects of a workplace. */
 export default async function work(
   /** The workplace folder that lists the projects. */

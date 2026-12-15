@@ -5,6 +5,7 @@ A function can ask the agent for a step and wait for an answer. The answer is a 
 ```ts
 import { escalate } from "../escalate";
 
+@timeout("10m")
 /** Answer a FAQ ticket with a help article, or escalate it. */
 export default async function answerFaq(
   /** Did you find a help article that answers the question? */
@@ -50,6 +51,7 @@ interface Pick {
   task: "review" | "address comments" | "fix ci" | "merge";
 }
 
+@timeout("10m")
 /** Pick the next pull request notification and hand it off. */
 export default async function pullRequest() {
   /** The pull request of the next notification. */
