@@ -1,10 +1,14 @@
+---
+description: "Reference for rein check, run, eval, step and describe. Check a project, run a program on stdin, evaluate one function, or step a process as JSON."
+---
+
 # CLI: check, run, eval, step, describe
 
 ## `rein check`
 
 Check a project directory, or one .rein file, and print diagnostics
 
-**Usage:** `rein check [PATH]`
+**Usage:** `rein check [OPTIONS] [PATH]`
 
 ###### **Arguments:**
 
@@ -12,17 +16,21 @@ Check a project directory, or one .rein file, and print diagnostics
 
   Default value: `.`
 
+###### **Options:**
+
+* `--deny-deprecated` — Make each deprecated `@` reference and default import an error
+
 
 
 ## `rein run`
 
-Run a flow as a live process. Writes one step per line, reads one answer per line on stdin
+Run a process live. Writes one step per line, reads one answer per line on stdin
 
-**Usage:** `rein run [OPTIONS] [FLOW]`
+**Usage:** `rein run [OPTIONS] [PROGRAM]`
 
 ###### **Arguments:**
 
-* `<FLOW>` — Program to run: a `.rein` file, or a name (see `rein list`)
+* `<PROGRAM>` — Program to run: a `.rein` file, or a name (see `rein list`)
 
 ###### **Options:**
 
@@ -54,7 +62,7 @@ Evaluate one function, for debugging. Agents use `rein run` or `rein step`
 
 ## `rein step`
 
-Step the whole flow from `main`. This is the agent-facing interface: answer one key per call
+Step the whole process from `main`. This is the agent-facing interface: answer one key per call
 
 **Usage:** `rein step [OPTIONS] [PROGRAM]`
 
@@ -66,9 +74,9 @@ Step the whole flow from `main`. This is the agent-facing interface: answer one 
 
 * `--entry <ENTRY>` — Function to start from, as its path under the root without `.rein`. Default: `main`
 * `--root <ROOT>` — Project root. Default: the nearest directory with main.rein
-* `--flow <FLOW>` — Program to step, by name (see `rein list`). Same as the positional program
+* `--flow <NAME>` — Program to step, by name (see `rein list`). Same as the positional program
 * `--answer <KEY=VALUE>` — Answer as key=value, such as `merge_pr.ci=green`. Repeat for each answer
-* `--input <NAME=VALUE>` — Value of a `string` parameter of the entry function, as name=value. Repeat for each input
+* `--input <NAME=VALUE>` — Value of a `string`, format or schema parameter of the entry function, as name=value. Repeat for each input
 * `--stdin` — Read the whole request as JSON from stdin. Output is always JSON
 * `--json` — Print the response as JSON
 

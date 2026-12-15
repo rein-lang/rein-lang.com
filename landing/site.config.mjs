@@ -2,5 +2,8 @@
 
 export const SITE_URL = "https://rein-lang.com";
 
-export const EARLY_ACCESS_HREF =
-  "mailto:ofek.gabay.he@gmail.com?subject=Rein%20early%20access";
+export const GET_STARTED_HREF = "/docs/getting-started";
+
+// The home page description. Also the summary in llms.txt.
+export const HOME_DESCRIPTION =
+  "Rein programs are apps for AI agents. Each program asks one typed question at a time, so the agent never skips a step. Skills are manuals.";

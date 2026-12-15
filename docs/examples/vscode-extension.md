@@ -1,5 +1,6 @@
 ---
-description: "Ship a VS Code extension: a free name, a publisher, an icon, a Marketplace README, publishing from git tags, and a checked install."
+title: "vscode-extension: ship a VS Code extension"
+description: "A published Rein program that ships a VS Code extension: a free name, a publisher, an icon, a README, publishing from git tags and a checked install."
 ---
 
 # vscode-extension
@@ -27,12 +28,12 @@ Each run reads the repo and the Marketplace, then does the first missing step. R
 
 ## What it shows
 
-- **A resumable flow.** `main` reads the state each run, so one program covers many sessions and pull requests. Each code change is one pull request handed to `pr-handling`.
+- **A resumable process.** `main` reads the state each run, so one program covers many sessions and pull requests. Each code change is one pull request handed to `pr-handling`.
 - **One script for the whole state.** `read-state.sh` prints the `State` struct as JSON. The `if` chain in `main` holds the order of the steps, not a prompt.
 - **Hand-offs to other programs.** `add_icon` hands off to `logo-creation`, and the code steps to `pr-handling`. Both are `peerDependencies` in `package.json`.
 - **The user approves account steps; git approves releases.** Creating a publisher and the trust policy wait for a typed yes. A release goes public only through a merged pull request; the program never pushes a tag.
 - **A failure picks its fix.** `release/publish` maps the run result to a step: a taken name goes back to `rename`.
-- **Names.** `release/trust_workflow` and `release/publish` have one caller, so they sit in `release/`, and call back with `@../release`. See [Decisions](/reference/decisions#naming).
+- **Names.** `release/trust_workflow` and `release/publish` have one caller, so they sit in `release/`, and call back with `import { release } from "../release";`. See [Project layout](/reference/spec#_1-project-layout).
 
 ## Run it
 

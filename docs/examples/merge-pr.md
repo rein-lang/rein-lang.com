@@ -1,10 +1,11 @@
 ---
-description: "Decide the next step for a pull request task."
+title: "merge-pr: pull request merge process"
+description: "A Rein process that decides if a pull request can merge. It checks docs-only changes and CI status, sends code to review, and retries a fix without a cycle."
 ---
 
 # merge-pr
 
-An agent flow that decides whether a pull request can merge.
+An agent process that decides whether a pull request can merge.
 
 ## Files
 
@@ -19,8 +20,10 @@ An agent flow that decides whether a pull request can merge.
 ## Run it
 
 ```sh
-cargo run -p rein -- check examples/rein/merge-pr
-cargo run -p rein -- run --root examples/rein/merge-pr
+git clone https://github.com/rein-lang/examples
+cd examples
+rein check rein/merge-pr
+rein run merge-pr
 ```
 
 ## Retry without a cycle
@@ -31,7 +34,7 @@ The agent then starts the program again, and `merge_pr` checks the pull request 
 
 ## Graph
 
-The decision flow, from `rein graph merge-pr`:
+The decision graph, from `rein graph merge-pr`:
 
 ```mermaid
 flowchart TD
@@ -113,6 +116,9 @@ flowchart TD
 ### `main.rein`
 
 ```rein
+import { merge_pr } from "./merge_pr";
+import { review } from "./review";
+
 /**
  * Decide the next step for a pull request task.
  */
@@ -122,9 +128,9 @@ export default function main(
 ) {
   switch (task) {
     case "merge":
-      return @./merge_pr;
+      return merge_pr;
     case "security review":
-      return @./review;
+      return review;
   }
 }
 ```
@@ -133,6 +139,9 @@ export default function main(
 
 ```rein
 // merge_pr.rein
+
+import { review_code } from "./merge_pr/review_code";
+import { fix } from "./merge_pr/fix";
 
 interface Input {
   /** Does the PR change only documentation files? */
@@ -151,9 +160,9 @@ export default function mergePr({ docs_only, ci }: Input) {
 
   switch (ci) {
     case "green":
-      return @./merge_pr/review_code;
+      return review_code;
     case "red":
-      return @./merge_pr/fix;
+      return fix;
     case "pending":
       return `wait for CI, then run merge_pr again`;
   }

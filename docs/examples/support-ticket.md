@@ -1,12 +1,13 @@
 ---
-description: "Decide how the support agent handles a customer ticket."
+title: "support-ticket: customer support process"
+description: "A Rein process for a support agent. It routes VIP customers to a human, sorts other tickets by category, and closes or escalates them from the agent's answers."
 ---
 
 # support-ticket
 
-A customer support agent flow. It decides how to answer a customer ticket.
+A customer support agent process. It decides how to answer a customer ticket.
 
-The flow routes VIP customers to a human first. Other tickets follow their category. Billing tickets can end in a refund. How-to tickets get a help article when one matches. The agent answers whether the article solved the problem, then the flow closes the ticket or escalates it.
+The process routes VIP customers to a human first. Other tickets follow their category. Billing tickets can end in a refund. How-to tickets get a help article when one matches. The agent answers whether the article solved the problem, then the process closes the ticket or escalates it.
 
 ## Files
 
@@ -23,13 +24,15 @@ The flow routes VIP customers to a human first. Other tickets follow their categ
 ## Run it
 
 ```sh
-cargo run -p rein -- check examples/rein/support-ticket
-cargo run -p rein -- run --root examples/rein/support-ticket
+git clone https://github.com/rein-lang/examples
+cd examples
+rein check rein/support-ticket
+rein run support-ticket
 ```
 
 ## Graph
 
-The decision flow, from `rein graph support-ticket`:
+The decision graph, from `rein graph support-ticket`:
 
 ```mermaid
 flowchart TD
@@ -113,6 +116,10 @@ flowchart TD
 ### `main.rein`
 
 ```rein
+import { escalate } from "./escalate";
+import { refund } from "./refund";
+import { faq } from "./faq";
+
 interface Ticket {
   /** What category best fits the ticket? */
   category: "billing" | "account" | "how_to";
@@ -125,16 +132,16 @@ interface Ticket {
  */
 export default function main({ category, vip }: Ticket) {
   if (vip) {
-    return @./escalate;
+    return escalate;
   }
 
   switch (category) {
     case "billing":
-      return @./refund;
+      return refund;
     case "account":
-      return @./escalate;
+      return escalate;
     case "how_to":
-      return @./faq;
+      return faq;
   }
 }
 ```
@@ -154,6 +161,9 @@ export default function escalate() {
 ### `faq.rein`
 
 ```rein
+import { escalate } from "./escalate";
+import { close_ticket } from "./faq/close_ticket";
+
 /**
  * Answer a how-to question from the help center.
  */
@@ -162,7 +172,7 @@ export default async function answerFaq(
   article_found: boolean,
 ) {
   if (!article_found) {
-    return @./escalate;
+    return escalate;
   }
 
   /** Did the customer confirm the article solved the problem? */
@@ -172,23 +182,25 @@ export default async function answerFaq(
   );
 
   if (solved) {
-    return @./faq/close_ticket(
+    return close_ticket(
       opening=`Glad the help article solved the problem.`,
       next_step=`Reply to this ticket if it comes back.`,
     );
   }
 
-  return @./escalate;
+  return escalate;
 }
 ```
 
 ### `faq/close_ticket.rein`
 
 ```rein
+import { Message } from "../message.struct";
+
 /**
  * Send the customer a last message, then close the ticket.
  */
-export default function closeTicket({ opening, next_step }: @../message) {
+export default function closeTicket({ opening, next_step }: Message) {
   return `Tell the customer: ${opening} ${next_step} Then close the ticket as
   solved.`;
 }
@@ -211,6 +223,9 @@ export default interface Message {
 ### `refund.rein`
 
 ```rein
+import { escalate } from "./escalate";
+import { tell_customer } from "./refund/tell_customer";
+
 /**
  * Process a refund request from a billing ticket.
  */
@@ -219,10 +234,10 @@ export default function refund(
   refund_over_limit: boolean,
 ) {
   if (refund_over_limit) {
-    return @./escalate;
+    return escalate;
   }
 
-  return @./refund/tell_customer(
+  return tell_customer(
     opening=`Refund the amount the customer asked for and confirm it in the
     ticket.`,
     next_step=`Then tell the customer the refund takes 5 business days.`,
@@ -233,10 +248,12 @@ export default function refund(
 ### `refund/tell_customer.rein`
 
 ```rein
+import { Message } from "../message.struct";
+
 /**
  * Tell the customer what happens next, in one sentence.
  */
-export default function tellCustomer({ opening, next_step }: @../message) {
+export default function tellCustomer({ opening, next_step }: Message) {
   return `${opening} ${next_step}`;
 }
 ```

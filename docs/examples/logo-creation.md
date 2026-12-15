@@ -1,5 +1,6 @@
 ---
-description: "Create a logo for a project: write a brief, draw three SVG concepts, let the user pick one, then save the logo files."
+title: "logo-creation: published logo program"
+description: "A published Rein program that makes a project logo. A subagent draws three SVG concepts, a bundled script checks them, and the user picks one."
 ---
 
 # logo-creation
@@ -25,11 +26,11 @@ The agent writes a brief, and a subagent draws three SVG concepts. A script chec
 ## What it shows
 
 - **Bundled scripts.** Each shell step is a script in `scripts/`, listed in `files` in `package.json`. A request names the script and its arguments. See [Install a program](/install-programs).
-- **A script as a gate.** The agent runs `check-svg.sh` and answers `valid: boolean`. The flow goes on only on yes.
+- **A script as a gate.** The agent runs `check-svg.sh` and answers `valid: boolean`. The process goes on only on yes.
 - **Rules in code.** Typed answers pick each branch, such as `info.logo == "has a logo"` in `write_brief`.
 - **A subagent hand-off.** `draw_concepts` gives the drawing to a subagent with `delegate`.
 - **A retry without a cycle.** On "none of them", the agent saves the feedback to `.logo/feedback.md` and starts the program again. `main` finds the brief and goes to `draw_concepts`.
-- **Names.** Each file except `main` is a snake_case imperative verb. A function with one caller sits in a folder named after the caller, such as `draw_concepts/pick`. A function that only the entry calls stays at the root, such as `write_brief`. See [Decisions](/reference/decisions#naming) and [Project layout](/reference/spec#_1-project-layout).
+- **Names.** Each file except `main` is a snake_case imperative verb. A function with one caller sits in a folder named after the caller, such as `draw_concepts/pick`. A function that only the entry calls stays at the root, such as `write_brief`. See [Project layout](/reference/spec#_1-project-layout).
 
 ## Run it
 
@@ -50,6 +51,8 @@ flowchart TD
     B -- "user keeps the logo" --> K["done"]
     B -- "brief not written" --> Q["ask the user"]
     C -- "drawn and checked" --> P["draw_concepts/pick"]
+    C -- "concepts not drawn" --> Q
+    C -- "concepts still fail check-svg.sh" --> Q
     P -- "picked 1, 2 or 3" --> S["draw_concepts/pick/save"]
     P -- "none of them" --> F["write feedback, start again"]
     F -.-> M

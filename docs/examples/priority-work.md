@@ -1,5 +1,6 @@
 ---
-description: "Find the high priority projects of a workplace, then work on their pull requests."
+title: "priority-work: await another function"
+description: "A Rein program that uses await. It finds the high priority projects of a workplace with one function, then works on their pull requests with the result."
 ---
 
 # priority-work
@@ -19,13 +20,15 @@ A program that needs the result of another function as a value. It finds the hig
 ## Run it
 
 ```sh
-cargo run -p rein -- check examples/rein/priority-work
-cargo run -p rein -- step --root examples/rein/priority-work --input workplace=~/work
+git clone https://github.com/rein-lang/examples
+cd examples
+rein check rein/priority-work
+rein step --flow priority-work --input workplace=~/work
 ```
 
 ## Graph
 
-The decision flow, from `rein graph priority-work`:
+The decision graph, from `rein graph priority-work`:
 
 ```mermaid
 flowchart TD
@@ -89,6 +92,9 @@ flowchart TD
 ### `main.rein`
 
 ```rein
+import { find_projects } from "./find_projects";
+import { open_prs } from "./open_prs";
+
 interface Projects {
   /**
    * The high priority repositories (`owner/name`), comma-separated,
@@ -107,13 +113,13 @@ export default async function main(
   workplace: string,
 ) {
   /** The high priority repositories. */
-  const projects: Projects = await @./find_projects(workplace=workplace);
+  const projects: Projects = await find_projects(workplace=workplace);
 
   if (projects.none) {
     return `No priority project has activity.`;
   }
 
-  return @./open_prs(repos=projects.repos);
+  return open_prs(repos=projects.repos);
 }
 ```
 
