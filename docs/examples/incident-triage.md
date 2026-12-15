@@ -1,12 +1,13 @@
 ---
-description: "Decide how the on-call agent handles a new production alert."
+title: "incident-triage: on-call alert process"
+description: "A Rein process for an on-call agent. It asks three typed questions about a production alert, then pages a human, follows the runbook or opens a ticket."
 ---
 
 # incident-triage
 
-An on-call agent flow. It decides how to handle a new production alert.
+An on-call agent process. It decides how to handle a new production alert.
 
-The flow asks three questions: how severe the alert is, whether customers feel it, and whether a runbook exists. Then it picks one of three outcomes: page a human, follow the runbook, or open a ticket.
+The process asks three questions: how severe the alert is, whether customers feel it, and whether a runbook exists. Then it picks one of three outcomes: page a human, follow the runbook, or open a ticket.
 
 ## Files
 
@@ -20,13 +21,15 @@ The flow asks three questions: how severe the alert is, whether customers feel i
 ## Run it
 
 ```sh
-cargo run -p rein -- check examples/rein/incident-triage
-cargo run -p rein -- run --root examples/rein/incident-triage
+git clone https://github.com/rein-lang/examples
+cd examples
+rein check rein/incident-triage
+rein run incident-triage
 ```
 
 ## Graph
 
-The decision flow, from `rein graph incident-triage`:
+The decision graph, from `rein graph incident-triage`:
 
 ```mermaid
 flowchart TD
@@ -98,6 +101,10 @@ flowchart TD
 ### `main.rein`
 
 ```rein
+import { page_human } from "./page_human";
+import { follow } from "./follow";
+import { open } from "./open";
+
 interface Alert {
   /** How severe is the alert? */
   severity: "sev1" | "sev2" | "sev3";
@@ -116,19 +123,19 @@ export default function main({
   known_runbook,
 }: Alert) {
   if (customer_impact) {
-    return @./page_human;
+    return page_human;
   }
 
   switch (severity) {
     case "sev1":
-      return @./page_human;
+      return page_human;
     case "sev2":
     case "sev3":
       if (known_runbook) {
-        return @./follow;
+        return follow;
       }
 
-      return @./open;
+      return open;
   }
 }
 ```
@@ -136,6 +143,8 @@ export default function main({
 ### `follow.rein`
 
 ```rein
+import { page_human } from "./page_human";
+
 /**
  * Follow the runbook for an alert that has one.
  */
@@ -150,7 +159,7 @@ export default async function followRunbook() {
     return `Close the alert. Write a one-line note with the steps you ran.`;
   }
 
-  return @./page_human;
+  return page_human;
 }
 ```
 

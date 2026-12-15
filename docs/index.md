@@ -1,10 +1,17 @@
+---
+title: "Rein: apps for AI agents"
+description: "Rein programs are apps for AI agents. The agent answers one question at a time and cannot skip a step. Install a program like an app and watch each run."
+---
+
 # Rein
 
-Status: proof of concept. Private.
+Status: proof of concept. Syntax can still change.
 
-Rein is a language for agent flows. Other tools manage the harness or a graph that the agent runs in. Rein does not. It gives the agent instructions for what to do. Each function is one file. It returns the next step as text, as a reference to another function, or as a template call. When it needs a fact, it asks the agent. When it needs a step done, it sends the agent a request and waits for the answer.
+Give your agent apps, not manuals. A Rein program opens for the agent, asks one question, and waits for the answer. Then it gives the next step. The agent cannot skip a step, and the program keeps track of where the agent is. The same answers lead to the same step, for every agent and every run.
 
-Rein mimics TypeScript syntax and types, except `@` references. There are no imports, no `else`, and no `default`. Every function returns on every path. A function takes one parameter: a scalar or a struct, and a shared struct is a `<name>.struct.rein` file.
+Install a program like an app, and your agent opens it when a task matches. Use `rein watch` to see each run, its answers, and the step it waits on. Do you use skills today? A skill is a manual. A program is an app. See [Skills and programs](/rein-vs-skills) for the difference.
+
+Rein programs are written in Rein, a small language. Rein mimics TypeScript syntax and types. It uses named imports, as TypeScript does. There is no `else`, and no `default`. Every function returns on every path. A function takes one parameter: a scalar or a struct, and a shared struct is a `<name>.struct.rein` file.
 
 ## Sample
 
@@ -12,6 +19,9 @@ Rein mimics TypeScript syntax and types, except `@` references. There are no imp
 
 ```ts
 // merge_pr.rein
+
+import { review_code } from "./merge_pr/review_code";
+import { fix } from "./merge_pr/fix";
 
 interface Input {
   /** Does the PR change only documentation files? */
@@ -27,11 +37,12 @@ export default function mergePr({ docs_only, ci }: Input) {
   if (docs_only) {
     return `approved`;
   }
+
   switch (ci) {
     case "green":
-      return @./merge_pr/review_code;
+      return review_code;
     case "red":
-      return @./merge_pr/fix;
+      return fix;
     case "pending":
       return `wait for CI, then run merge_pr again`;
   }
@@ -50,7 +61,7 @@ flowchart TD
 
 ## How an agent uses it
 
-The agent steps the flow with `rein step`. The runtime keeps no state, so each call takes every answer so far. Each call returns one of four kinds: `question`, `request`, `done`, or `error`. The walk below runs `examples/rein/support-ticket`. Each line after `$` is one call. `# exit` is its exit code:
+The agent runs the program with `rein step`. The runtime keeps no state, so each call takes every answer so far. Each call returns one of four kinds: `question`, `request`, `done`, or `error`. The walk below runs `examples/rein/support-ticket`. Each line after `$` is one call. `# exit` is its exit code:
 
 ```text
 $ cd examples/rein/support-ticket
@@ -75,51 +86,38 @@ $ rein step --json --answer main.vip=no --answer main.category=how_to --answer f
 # exit 0
 ```
 
-A call follows each reference in the same call. The `trace` lists the functions it visited. For a `question` or a `request`, the agent asks the user or does the step, adds the key to its answers, and steps again. Without `--json`, `rein step` prints plain text. `rein eval` evaluates one function, for debugging. The protocol and exit codes are in [spec.md section 11](https://github.com/rein-lang/rein-lang.com/blob/main/language/spec/stepping.md#11-stepping-agent-interface).
+A call follows each reference in the same call. The `trace` lists the functions it visited. For a `question` or a `request`, the agent asks the user or does the step, adds the key to its answers, and steps again. Without `--json`, `rein step` prints plain text. `rein eval` evaluates one function, for debugging. The protocol and exit codes are in [spec section 11](/reference/spec#_11-stepping-agent-interface).
 
 ## Quickstart
 
 ```sh
-cargo install --path crates/rein        # puts `rein` on PATH
+cargo install rein --locked  # puts `rein` on PATH
+git clone https://github.com/rein-lang/examples
 cd examples
 rein list                               # the programs visible from here
 rein run support-ticket                 # run one program by name, answer on stdin
-rein graph support-ticket               # its decision flow as Mermaid (--format dot|json, -o graph.svg)
-rein serve --mcp                        # the MCP host for agents (see https://github.com/rein-lang/rein-lang.com/blob/main/language/interface.md)
+rein graph support-ticket               # its decision graph as Mermaid (--format dot|json, -o graph.svg)
+rein serve --mcp                        # the MCP host for agents
 rein watch                              # a page of the agents that use rein now
 ```
-
-To install, update, or remove a program, see [Install a program](https://github.com/rein-lang/rein-lang.com/blob/main/language/install-programs.md).
 
 Check an example:
 
 ```sh
-cargo run -p rein -- check examples/rein/merge-pr
+rein check rein/merge-pr
 ```
 
-Examples: [merge-pr](examples/rein/merge-pr), [incident-triage](examples/rein/incident-triage), [support-ticket](examples/rein/support-ticket), [pr-handling](examples/rein/pr-handling), [priority-work](examples/rein/priority-work).
+Examples: [merge-pr](/examples/merge-pr), [incident-triage](/examples/incident-triage), [support-ticket](/examples/support-ticket), [pr-handling](/examples/pr-handling), [priority-work](/examples/priority-work).
 
-The VS Code extension lives in [rein-lang/vscode-rein](https://github.com/rein-lang/vscode-rein). Its tests run there with `pnpm test`.
+## Next steps
 
-The docs site and the landing page live in [rein-lang/rein-lang.com](https://github.com/rein-lang/rein-lang.com) and deploy to https://rein-lang.com.
-
-## Repository layout
-
-| Path | Contents |
-| --- | --- |
-| `crates/rein-core` | Lexer, parser, checker, evaluator, and the std library (`std/`). |
-| `crates/rein` | CLI and language server. |
-| [rein-lang/vscode-rein](https://github.com/rein-lang/vscode-rein) | VS Code extension, in its own repo. A thin JS client for the language server, a Rein grammar, snippets, and tests. |
-| `examples` | Example projects. |
-| [rein-lang/rein-lang.com](https://github.com/rein-lang/rein-lang.com) | Language reference, decisions and the docs site, in its own repo. |
-
-## Docs
-
-- [Language reference](https://github.com/rein-lang/rein-lang.com/blob/main/language/spec.md): syntax, rules, evaluation, CLI.
-- [Decisions](https://github.com/rein-lang/rein-lang.com/blob/main/language/decisions.md): owner facts, PoC choices, open questions.
-- [Agent interface](https://github.com/rein-lang/rein-lang.com/blob/main/language/interface.md): programs as named apps, the MCP host, and `rein run`.
-
-Enable the repo hooks once with `git config core.hooksPath .githooks`. The pre-push hook needs `linecheck` and runs it. It builds `rein` from the branch and runs `rein check` on every installed program (`scripts/check-installed-programs.sh`). A checker change that breaks an installed program blocks the push. The site's CLI and example pages are generated from this repo in rein-lang/rein-lang.com. Its CI fails when they drift from the pinned rein commit.
+- [Getting started](/getting-started): install the CLI and write a first program.
+- [Install a program](/install-programs): install, list, update, or remove a program.
+- [Concepts](/concepts): the model in one page.
+- [Skills and programs](/rein-vs-skills): when to write a manual and when to write an app.
+- [Editor](/editor): the VS Code extension.
+- [Language reference](/reference/spec): syntax, rules, evaluation, CLI.
+- [Agent interface](/reference/interface): programs as named apps, the MCP host, and `rein run`.
 
 ## License
 

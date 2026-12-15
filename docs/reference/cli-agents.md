@@ -1,3 +1,7 @@
+---
+description: "Reference for rein serve, agent-context, hook, lsp and dap. Serve programs to agents over MCP, hook into an agent, and start the editor servers."
+---
+
 # CLI: serve, agent-context, hook, lsp, dap
 
 ## `rein serve`
@@ -14,7 +18,7 @@ Serve the agent interface. Holds live runs in memory
 
 ## `rein agent-context`
 
-Print the block an agent needs to use the visible flows
+Print the block an agent needs to use the visible processes
 
 **Usage:** `rein agent-context [OPTIONS]`
 
