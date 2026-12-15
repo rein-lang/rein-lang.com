@@ -41,7 +41,7 @@ const config = withMermaid(
   defineConfig({
     title: 'Rein',
     description:
-      'Rein programs are apps for AI agents. Each step asks the agent a typed question and returns the next instruction, so no step is skipped. Beta.',
+      'Each step asks the agent a typed question and returns the next instruction, so no step is skipped. Beta.',
     base: '/docs/',
     // The host serves `/docs/page` and redirects `/docs/page.html` to it. Link to the final address.
     cleanUrls: true,
@@ -156,7 +156,7 @@ const config = withMermaid(
             { text: 'Concepts', link: '/concepts' },
             { text: 'Call another program', link: '/call-programs-by-entry' },
             { text: 'Write faster programs', link: '/write-faster-programs' },
-            { text: 'Skills and programs', link: '/rein-vs-skills' },
+            { text: 'Skills are manuals, programs are apps', link: '/rein-vs-skills' },
             { text: 'Progressive disclosure', link: '/progressive-disclosure' },
             { text: 'Why not an existing language', link: '/why-not-a-programming-language' },
             { text: 'Editor', link: '/editor' },

@@ -4,7 +4,7 @@ description: "Install the rein CLI, write a first Rein process, then check, list
 
 # Getting started
 
-Rein programs are apps for AI agents. This page installs the `rein` command, then builds a first program. The program asks one question and gives one instruction. The agent answers each step, and it cannot skip one. You need a Rust toolchain with `cargo` for the install.
+This page installs the `rein` command, then builds a first program. The program asks one question and gives one instruction. The agent answers each step, and it cannot skip one. You need a Rust toolchain with `cargo` for the install.
 
 ## Install the CLI
 
@@ -115,7 +115,7 @@ It serves a page on `127.0.0.1` and refreshes it every 2 seconds. It reads the r
 ## Next steps
 
 - Read the [Concepts](/concepts) page for the model.
-- Do you use skills today? Read [Rein and skills](/rein-vs-skills) to see where each one fits.
+- Do you use skills today? Read [Skills are manuals, programs are apps](/rein-vs-skills) to see where each one fits.
 - Open an [example](/examples/) and run it.
 - Read the [language reference](/reference/spec) when you write functions.
 - Look up every command and flag in the [CLI reference](/reference/cli).
