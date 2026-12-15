@@ -137,7 +137,7 @@ export default function main({ docs_only, ci }: Input) {
 The program asks the two questions, one at a time. The agent answers them and gets one instruction:
 
 ```json
-{"kind":"done","version":1,"instruction":"Review the code. Use the code-review skill.","answers":{"main.ci":"green","main.docs_only":"no"},"trace":["main"]}
+{"kind":"done","run":"run-1","version":1,"instruction":"Review the code. Use the code-review skill.","answers":{"main.ci":"green","main.docs_only":"no"},"trace":["main"]}
 ```
 
 The program needs no "IMPORTANT" line. No path leads from a red CI to a merge.
