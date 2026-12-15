@@ -19,13 +19,13 @@ The agent writes a brief, and a subagent draws three SVG concepts. A script chec
 | --- | --- | --- |
 | `main.rein` | `main` | Entry point. Resumes from `.logo/brief.md` when an earlier run wrote it. |
 | `write_brief.rein` | `write_brief` | Reads the project and writes the brief. Asks before it replaces a logo. |
-| `draw_concepts.rein` | `draw_concepts` | A subagent draws three concepts. `scripts/check-svg.sh` checks them. |
-| `draw_concepts/pick.rein` | `draw_concepts/pick` | `scripts/preview.sh` renders the concepts. The user picks one. |
-| `draw_concepts/pick/save.rein` | `draw_concepts/pick/save` | `scripts/export.sh` saves the logo files. |
+| `draw_concepts.rein` | `draw_concepts` | A subagent draws three concepts. `check-svg.sh` checks them. |
+| `draw_concepts/pick.rein` | `draw_concepts/pick` | `preview.sh` renders the concepts. The user picks one. |
+| `draw_concepts/pick/save.rein` | `draw_concepts/pick/save` | `export.sh` saves the logo files. |
 
 ## What it shows
 
-- **Bundled scripts.** Each shell step is a script in `scripts/`, listed in `files` in `package.json`. A request names the script and its arguments. See [Install a program](/install-programs).
+- **Bundled scripts.** Each shell step is a script next to the `.rein` file that runs it, listed in `files` in `package.json`. A request names the script and its arguments. See [Install a program](/install-programs).
 - **A script as a gate.** The agent runs `check-svg.sh` and answers `valid: boolean`. The process goes on only on yes.
 - **Rules in code.** Typed answers pick each branch, such as `info.logo == "has a logo"` in `write_brief`.
 - **A subagent hand-off.** `draw_concepts` gives the drawing to a subagent with `delegate`.
@@ -63,4 +63,4 @@ flowchart TD
 
 ## Source
 
-The source lives in [rein-lang/logo-creation](https://github.com/rein-lang/logo-creation): the `.rein` files, `scripts/` and `package.json`. This page does not copy it, so it cannot drift.
+The source lives in [rein-lang/logo-creation](https://github.com/rein-lang/logo-creation): the `.rein` files, the scripts and `package.json`. This page does not copy it, so it cannot drift.
