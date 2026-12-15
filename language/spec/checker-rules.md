@@ -2,8 +2,6 @@
 
 When a file has a syntax error, only that error is reported for the file. It is the first syntax error. The other checks run after the syntax error is fixed.
 
-The quoted messages are the text that `rein check` prints. Some still show the deprecated `@` form, such as `@./tpl` or `@pr-handling`, for a call to an imported function or program. The named import is the normal form. `@` references become errors in rein 0.2.0, on or after 2026-12-19.
-
 ### Errors
 
 | Rule |
@@ -36,8 +34,10 @@ The quoted messages are the text that `rein check` prints. Some still show the d
 | A condition or switch subject names an unknown parameter |
 | A condition or switch subject names a `string` parameter, or a format or schema type parameter (`` `pr` is a string input; a condition cannot read it ``, or `` `pr` is an IRI input; a condition cannot read it `` for a format type, with the name of its type) |
 | A bare name in an argument for a `string` parameter is not a `string` parameter of the caller (`` `x` is not a string input ``) |
+| An argument for a `boolean` or union parameter is not a bare name or a literal (`` `ci` of `@./merge` is `"green" \| "red"`; pass a parameter or an answer of that type, ... ``), or names a value of another type (`` `ci` is `"green" \| "red"`, but `big` of `@./review` is `boolean` ``) |
 | A union argument can be a member that the target's union lacks (`` `ci` can be `pending`, which `ci` of `@./merge` does not have; its members are `green`, `red` ``) |
 | A quoted union argument is not a member (`` `blue` is not a member of `ci` of `@./merge`; members are `green`, `red` ``) |
+| A parameter or answer is named `true` or `false` (`` `true` is a boolean literal; pick another name ``) |
 | `switch` subject is not a union |
 | A compared value or case value is not a member of the union |
 | A switch does not have a case for every member |
@@ -46,16 +46,14 @@ The quoted messages are the text that `rein check` prints. Some still show the d
 | An `if` block does not end in a return (`every `if` block must end in a return`) |
 | A path through the function ends without a return (`every path must return something`) |
 | A statement follows a terminating statement (`unreachable statement`) |
-| An import does not resolve (`` cannot find function `@./x` ``), or leaves the root (`` `@../../x` leaves the project root ``) |
+| A reference does not resolve (`` cannot find function `@./x` ``), or leaves the root (`` `@../../x` leaves the project root ``) |
 | A program reference names a program that is not installed (`` cannot find program `x`; run `rein list` to list programs ``), or a function the program does not have (`` cannot find function `f` in program `x` ``) |
-| A program import or reference targets a function that is not the entry of the program (`` `@pr-handling/ci/fix` reaches inside program `pr-handling`; call its entry `@pr-handling` instead. If `ci/fix` must run alone, move it to its own program: https://rein-lang.com/docs/call-programs-by-entry ``). Section 4, References, has the rule |
-| An imported template is returned without a call |
+| A program reference targets a function that is not the entry of the program (`` `@pr-handling/ci/fix` reaches inside program `pr-handling`; call its entry `@pr-handling` instead. If `ci/fix` must run alone, move it to its own program: https://rein-lang.com/docs/call-programs-by-entry ``). Section 4, References, has the rule |
+| A reference to a template is returned without a call |
 | A call, a hand-off or an `await` has a positional argument (`` missing argument `a` in call to `@./tpl`; write `a=value` ``) |
 | A call, a hand-off or an `await` names an argument that is not a parameter (`` `c` is not a parameter of `@./tpl`; parameters are a, b ``) |
 | A call, a hand-off or an `await` gives one parameter twice (`` `a` is given twice in call to `@./tpl`; give each name once ``) |
-| A call, a hand-off or an `await` leaves a `string` parameter out (`` missing argument `b` in call to `@./tpl`; write `b=value` ``). A bare `return x;` or `await x` to a function with a `string` parameter gives `` `@./x` takes 2 arguments, got 0; pass `pr` and `ci` `` |
-| A `boolean` or union argument of a hand-off or an `await` is not a parameter, an answer, a struct field, `true`/`false` or a quoted member of the union (`` `ci` of `@./merge` is `"green" \| "red"`; pass a parameter or an answer of that type, ... ``), or it names a value of another type (`` `ready` is `boolean`, but `ci` of `@./merge` is `"green" \| "red"` ``). A union fits when each of its members is a member of the target's union |
-| A parameter, field or answer is named `true` or `false` (`` `true` is a boolean literal; pick another name ``) |
+| A call, a hand-off or an `await` leaves a `string` parameter out (`` missing argument `b` in call to `@./tpl`; write `b=value` ``) |
 | A call, a hand-off or an `await` gives arguments to a function with no parameters (`` `@./x` takes no arguments; return it without a call ``) |
 | A call to a function that is not a template is not the value of a `return`, for example inside an argument or a `request` value (`A hand-off cannot be an argument of a call.`) |
 | A std name is unknown, or a call names a std item that is not a template |
@@ -78,6 +76,9 @@ The quoted messages are the text that `rein check` prints. Some still show the d
 | A boolean const value that reads a union bare, with no comparison, gives `` union parameter `kind` needs a comparison, like `kind === "..."` `` (the same error as in an `if`) |
 | A boolean const name clashes with a parameter (`` `x` shadows a parameter; pick another name ``) or with an answer or another const (`` duplicate name `x` ``). An answer that clashes with a parameter gives `duplicate name`, not the shadow text |
 | The process root has no `main.rein` (`project has no main.rein; it is the agent's entry point`). It is reported on `main.rein`, at 1:1. A step reports it only when its entry is missing too |
+| A `@timeout` is not above a function (a non-function target) |
+| A function has two `@timeout` annotations |
+| A `@timeout` or `request` `timeout` duration is not valid: a bare number other than `0`, a negative value, an unknown unit, or text that does not parse. The message lists the accepted units (section 4, Timeouts) |
 | A hand-off reaches, inside another program, a program that is not installed or a function that the program does not have (`` `@b/main` hands off to `@c/main`: unknown program `c`; run `rein list` to list programs, or `rein install -g c` to install it ``). It is reported on the function of this project that starts the hand-off, at 1:1 |
 
 ### Warnings
@@ -87,13 +88,14 @@ The quoted messages are the text that `rein check` prints. Some still show the d
 | A parameter is declared but never used |
 | A boolean const is never used (`unused const `x``) |
 | A condition, or a boolean const value, has more than 2 operands (`this condition has N operands; the limit is 2. Name a part of it with a const, ...`) |
-| A hand-off or an `await` leaves a `boolean` or union parameter of the target out (`` missing argument `ci` in call to `@./merge`; write `ci=value` ``), or a bare `return x;` or `await x` goes to a function with only `boolean` and union parameters. It will become an error. Until then, the target asks the agent for the value (section 4, Inputs) |
+| A hand-off or an `await` leaves a `boolean` or union parameter of the target out (`` missing argument `ci` in call to `@./merge`; write `ci=value` ``). The target asks the agent for it (section 4, Inputs) |
 | An inline struct is not the parameter of the function in its file (`unused struct`) |
 | An `async` function has no `await` |
-| A reference cycle, such as `a -> b -> a`. A cycle acts as a loop. The checker gives one warning on every return or `await` of a reference that closes the cycle. The one exception: a cycle with an `await` call on it is not warned when a question comes before one of its edges (a parameter the agent answers, or a `request` answer above the call). Each level then asks a new key, and the 64-step limit still stops endless recursion. An `await` with no question before it on the cycle, such as `const again: boolean = await a;` as the first step, is warned, since it fails at the 64-step limit |
+| A reference cycle, such as `a -> b -> a`. A cycle acts as a loop. The checker gives one warning on every return or `await` of a reference that closes the cycle. The one exception: a cycle with an `await` call on it is not warned when a question comes before one of its edges (a parameter the agent answers, or a `request` answer above the call). Each level then asks a new key, and the 64-step limit still stops endless recursion. An `await` with no question before it on the cycle, such as `const again: boolean = await @./a;` as the first step, is warned, since it fails at the 64-step limit |
 | A doc tag other than `@param` (`unknown tag `@x``) |
 | A function cannot be reached from the entry (`main`, or `entry` in `rein.json`) through references (`x is not reachable from main`). This warning is not given when the entry is missing or has a syntax error |
 | A function that exactly one other function calls is not in the folder named after that caller (`` `fix_ci` is only called by `merge`; move it to `merge/fix_ci.rein` so the folders show the process. The move changes its answer keys ``). A function that only the entry calls belongs at the root. It is not given when the entry is missing or has a syntax error, since reachability is unknown. Section 1 has the rule and its exceptions |
 | An `if` has no empty line above it, unless it is the first statement of its block (`add an empty line before `if``). It points at the `if` keyword. Section 2 has the rule |
 | An `if` block has no empty line after its closing `}`, unless the next non-empty line is a `}` (`add an empty line after the `if` block`). It points at the `}`. Section 2 has the rule |
 | A parameter, struct field or answer name holds an uppercase letter (`` `isDraft` is camelCase; names are snake_case: write `is_draft` ``) |
+| `main` has no `@timeout`. Write `@timeout(0)` for no limit. This is a warning in this release; it becomes an error once all programs have one (section 4, Timeouts) |
