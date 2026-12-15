@@ -10,11 +10,12 @@ param       := DOC IDENT ":" type            // a scalar parameter. DOC is requi
 field       := DOC IDENT ":" type (";" | ",")?   // DOC is required; the checker reports a missing one
 type        := "boolean" | "string" | FORMAT | SCHEMA | "|"? STRING ("|" STRING)*   // FORMAT, such as IRI; SCHEMA, a schema import name (section 4, Format and schema types)
 block       := "{" stmt* "}"
-stmt        := if | switch | return | answer
+stmt        := if | switch | return | answer | bconst
 if          := "if" "(" expr ")" block       // no else: see section 5
 switch      := "switch" "(" IDENT ")" "{" clause* "}"
 clause      := "case" STRING ":" (block | stmt*)   // a label with no body joins the next body
 answer      := DOC "const" IDENT ":" (type | IDENT | REF) "=" "await" awaited ";"?   // IDENT or REF: a struct answer (section 4, Struct answers)
+bconst      := DOC? "const" IDENT (":" "boolean")? "=" expr ";"?   // a boolean const, in a function body only (section 5)
 awaited     := "request" "(" value ")"       // ask the agent to do a step (section 4, Async requests)
              | REF | REF "(" args ")"        // a call with return (section 4, Calls with return)
 return      := "return" (STRING | TEMPLATE | REF | REF "(" args ")" | IDENT "(" args ")") ";"?   // REF with args: a template call or a hand-off
@@ -24,7 +25,7 @@ value       := STRING | TEMPLATE | IDENT | IDENT "(" args ")" | REF "(" args ")"
 expr        := and ("||" and)*
 and         := unary ("&&" unary)*
 unary       := "!" unary | atom
-atom        := "(" expr ")" | IDENT (("===" | "==" | "!==" | "!=") STRING)?
+atom        := "(" expr ")" | IDENT ("." IDENT)? (("===" | "==" | "!==" | "!=") STRING)?   // IDENT.IDENT: a field of a struct answer
 ```
 
 A call argument is a STRING, a TEMPLATE, a bare name of a `string` parameter of the caller (or a `string` field of a struct answer, `pick.pr`), or a template call. A hand-off cannot be an argument of a call. Wherever a name is read (a condition, a switch subject, a call argument, `${}`), it may be `answer.field`: one `.` and one level. A declaration never has a `.`.
@@ -36,16 +37,16 @@ Helpful errors from the parser:
 | Input | Message |
 | --- | --- |
 | `for`, `while`, `do` in a body | `Rein has no loops yet` |
-| `let`, `var` in a body, or `const` that is not an answer | `Rein has no variables, except `/** question */ const x: type = await request(...)`` |
+| `let`, `var` in a body, or `const` that is neither an answer nor a boolean const | `Rein has no variables, except `/** question */ const x: type = await request(...)`` |
 | `import type`, `import *`, or a side-effect import (`import "path";`) | `` `import type` is not supported; write `import { name } from "path";` `` (each form has its own text, which names the same form) |
 | `default` in a switch | `Rein has no `default`; add a `case` for every member` |
 | `else` | `Rein has no `else`: end the `if` block with a return, and handle the other case after it` |
 | `return;` with no value | `` `return` needs a value: a string, a template, or an imported function `` |
 | `true` or `false` in a condition or comparison | `use the boolean parameter directly` |
-| a doc comment in any other place | `the doc comment must go right before `export default function`, an `interface`, a parameter, a field, or a const answer` |
-| `x: Name` as a parameter, where `Name` is a struct | `` a struct parameter is destructured: write `{ field, ... }: Name` `` |
+| a doc comment in any other place | `the doc comment must go right before `export default function`, an `interface`, a parameter, a field, a const answer, or a boolean const` |
+| `x: Name` or `x: @./name` as a parameter | `` a struct parameter is destructured: write `{ field, ... }: Name` `` |
 | a doc comment before a struct parameter | `` a struct parameter has no doc comment; document each field in its `interface` `` |
-| `await` of a name other than `request` or a reference | `only `request` or a reference like `@program` can be awaited` |
-| `await` outside a `const` answer, such as `await x;` or `return await x;` | `` `await` gives an answer; write `/** question */ const name: Type = await @program(...);`, then read `name` `` |
-| a bare name as a return value | `` expected a string, a template literal, or an imported function, found name `x` `` |
+| `await` of a name other than `request` or an import | ``only `request` or an imported program can be awaited`` |
+| `await` outside a `const` answer, such as `await fix;` or `return await fix;` | `` `await` gives an answer; import the program, then write `/** question */ const name: Type = await program(...);`, then read `name` `` |
+| a bare name as a return value | `expected a string, a template literal, or a reference like `@./path`` |
 | a second `export default function` | `expected end of file ...; a file holds one `export default function`` |
