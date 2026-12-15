@@ -9,7 +9,7 @@ A Rein program is a running app. The agent finds it by name, starts it, and answ
 - A program is written in `.rein` files, in the TypeScript-like syntax of [spec.md](spec.md).
 - A call passes every parameter of the target. The entry function gets its `string` parameters as inputs and asks its `boolean` and union parameters as questions. A question's doc comment is its text.
 - Functions use each other through named imports, such as `import { fix } from "./ci/fix";`. The `@./path` and `@../path` references are deprecated.
-- The entry function asks its `boolean` or union parameters as questions. A `request` asks the agent to do a step, then answer.
+- A `request` asks the agent to do a step, then answer.
 - The evaluator in `rein_core::step` is not changed. Every interface below calls it.
 
 ## Programs are named apps
@@ -46,7 +46,7 @@ Claude Code and Codex call tools. They cannot keep a stdin open across tool call
 | `rein_list` | none | The live runs, each with its current step. |
 
 - A step has the same shape as a `rein step` response, plus `run`, but without `answers` and `trace` unless `verbose` is true.
-- `inputs` is an object of the program's string, format, schema and string-literal union input values, by name, such as `{"repo": "rein-lang/rein"}`. Give them once to `rein_start`. The run keeps them.
+- `inputs` is an object of the program's string, format and schema input values, by name, such as `{"repo": "rein-lang/rein"}`. Give them once to `rein_start`. The run keeps them.
 - `rein_answer` answers the key the run waits on. The agent sends only the value.
 - An unknown run id gives an MCP error (`isError`) from `rein_answer`, `rein_status` and `rein_stop`. `rein_answer` and `rein_status` also give one when the program changed since the run started. `rein_answer` also gives one when the run has ended. A wrong value is not an MCP error: it is an error step, as the table says.
 - A step has no `answers` and no `trace` by default. They grow with each step. Pass `verbose: true` to `rein_start`, `rein_answer` or `rein_status` to get them. The CLI commands `rein start`, `rein answer` and `rein status` take `--verbose`.
