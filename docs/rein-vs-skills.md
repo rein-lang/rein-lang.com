@@ -115,6 +115,7 @@ interface Input {
   ci: "green" | "red" | "pending";
 }
 
+@timeout("10m")
 /**
  * Decide the next step for a pull request.
  */

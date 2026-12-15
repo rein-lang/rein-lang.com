@@ -21,6 +21,7 @@ interface Facts {
   ci: "green" | "red" | "pending";
 }
 
+@timeout("10m")
 /** Check one pull request. */
 export default async function check(
   /** The link of the pull request. */
@@ -47,6 +48,7 @@ Name the script that gets each fact. Keep the model for judgment only.
 A request that names only the fact makes the agent invent a method. In our runs, that took 60 to 110 seconds per question on a local model. A request that names a bundled script, which prints the typed answer, took about 5 seconds.
 
 ```ts
+@timeout("10m")
 /** Check the branch of one pull request. */
 export default async function check(
   /** The link of the pull request. */
@@ -77,6 +79,7 @@ Use a call with return instead. Each call site has its own answer keys, so one f
 ```ts
 import { sync } from "./sync";
 
+@timeout("10m")
 /** Sync a pull request twice, with a fresh answer for each call. */
 export default async function main(
   /** The link of the pull request. */
@@ -95,6 +98,7 @@ export default async function main(
 `sync.rein`:
 
 ```ts
+@timeout("10m")
 /** Rebase the branch of a pull request on its base. */
 export default async function sync(
   /** The link of the pull request. */
@@ -132,6 +136,7 @@ The shared function returns one plain word for each outcome, and it should hold 
 ```ts
 import { sync } from "./sync";
 
+@timeout("10m")
 /** Publish a pull request after its branch syncs. */
 export default async function release(
   /** The link of the pull request. */
@@ -167,6 +172,7 @@ Every `return` ends the run. Return text only when the work of this run is done.
 Do not write this. Before, the run ends with an instruction, and the test question never comes:
 
 ```ts
+@timeout("10m")
 /** Fix the branch of one pull request. */
 export default async function fix(
   /** The link of the pull request. */
@@ -186,6 +192,7 @@ export default async function fix(
 After, the test question follows in the same run. The run returns only when both answers are known:
 
 ```ts
+@timeout("10m")
 /** Fix the branch of one pull request. */
 export default async function fix(
   /** The link of the pull request. */

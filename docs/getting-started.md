@@ -34,6 +34,7 @@ mkdir -p hello/rein/ticket
 `main.rein` is the agent's entry point. This one asks one question and returns one of two instructions. Save it as `hello/rein/ticket/main.rein`:
 
 ```rein
+@timeout("10m")
 /**
  * Decide the next step for a new support ticket.
  */
