@@ -3,7 +3,7 @@ title: "Install a Rein program"
 description: "Install a Rein program like an app with rein install -g. List, show, update and remove programs. See how your agent finds them and how to watch them run."
 ---
 
-A Rein program is an app for an AI agent. You install it like an app, and your agent opens it when a task matches. Install one for every folder with `rein install -g github:rein-lang/moscow-prioritization`.
+A Rein program is an app for an AI agent. You install it like an app, and your agent opens it when a task matches. Install one with `rein install -g github:rein-lang/moscow-prioritization`. For the scope that `-g` picks, see [Which folder an install uses](#which-folder-an-install-uses).
 
 <!--@include: ../language/install-programs.md-->
 
