@@ -36,6 +36,7 @@ Run a process live. Writes one step per line, reads one answer per line on stdin
 
 * `--root <ROOT>` — Project root. Default: the nearest directory with main.rein
 * `--entry <ENTRY>` — Function to start from, as its path under the root without `.rein`. Default: `main`
+* `--timeout <DURATION>` — Budget for the run, such as `10m`. Overrides `REIN_TIMEOUT` and the `@timeout` on `main`. `0` means no limit. Exit code 124 on timeout
 * `--json` — Speak JSON Lines: one step object out, one `{"key","value"}` answer in, per line
 
 
@@ -77,6 +78,7 @@ Step the whole process from `main`. This is the agent-facing interface: answer o
 * `--flow <NAME>` — Program to step, by name (see `rein list`). Same as the positional program
 * `--answer <KEY=VALUE>` — Answer as key=value, such as `merge_pr.ci=green`. Repeat for each answer
 * `--input <NAME=VALUE>` — Value of a `string`, format or schema parameter of the entry function, as name=value. Repeat for each input
+* `--timeout <DURATION>` — Budget for the run, such as `10m`. Overrides `REIN_TIMEOUT` and the `@timeout` on `main`. `0` means no limit. Exit code 124 on timeout
 * `--stdin` — Read the whole request as JSON from stdin. Output is always JSON
 * `--json` — Print the response as JSON
 
