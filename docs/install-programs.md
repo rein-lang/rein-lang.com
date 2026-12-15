@@ -11,7 +11,7 @@ A Rein program is an app for an AI agent. You install it like an app, and your a
 
 Your agent needs the list of programs before it can open one. `rein agent-context` prints the block an agent reads. It lists the visible programs and how to start them. Add `--format json` for the same data as JSON.
 
-`rein hook` is the entry point that agent hooks call. It reads one event on stdin. You do not run it by hand. See [Agent interface](/reference/interface) for what the hooks do.
+`rein hook` is the entry point that agent hooks call. It reads one event on stdin. You do not run it by hand.
 
 To serve the programs to an agent over MCP, run `rein serve --mcp`. See [CLI: serve, agent-context, hook, lsp, dap](/reference/cli-agents).
 
