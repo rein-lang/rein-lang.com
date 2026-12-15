@@ -34,10 +34,14 @@ for path in files:
             with open(os.path.join(flow, "main.rein"), "w", encoding="utf8") as out:
                 out.write(code)
             result = subprocess.run(["rein", "check", flow], capture_output=True, text=True)
+        # Without the target file, the checker takes each argument as a `string`.
+        missing_target = "cannot find function" in result.stdout
         for message in result.stdout.splitlines():
             if ": error: " not in message and ": warning: " not in message:
                 continue
             if any(context in message for context in CONTEXT):
+                continue
+            if missing_target and "is not a string input" in message:
                 continue
             failures += 1
             print(f"{path}:{line}: {message.split('main.rein:', 1)[-1]}")
