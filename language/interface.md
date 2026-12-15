@@ -7,7 +7,7 @@ A Rein program is a running app. The agent finds it by name, starts it, and answ
 ## Authoring stays the same
 
 - A program is written in `.rein` files, in the TypeScript-like syntax of [spec.md](spec.md).
-- A call passes every parameter of the target. The entry function gets its `string` parameters as inputs and asks its `boolean` and union parameters as questions. A question's doc comment is its text.
+- A call passes every parameter of the target. The entry function gets its `string`, format and schema parameters as inputs and asks its `boolean` and union parameters as questions. A question's doc comment is its text.
 - Functions use each other through named imports, such as `import { fix } from "./ci/fix";`. The `@./path` and `@../path` references are deprecated.
 - A `request` asks the agent to do a step, then answer.
 - The evaluator in `rein_core::step` is not changed. Every interface below calls it.
