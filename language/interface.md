@@ -152,6 +152,15 @@ question: main.vip: boolean - Is the customer on the VIP plan?
 trace: main -> escalate
 ```
 
+## Timeouts
+
+A run can have a deadline. Its budget comes from `@timeout` on `main`, or from `--timeout` or `REIN_TIMEOUT`. The rules are in [functions and parameters](spec/functions-and-parameters.md).
+
+- The clock is wall clock. It never pauses, so waits on answers count.
+- When the deadline passes, the step is an error with `reason: "timeout"`. The run ends. The exit code is 124.
+- `rein status` and `rein runs` show the deadline and the time left.
+- A run that started before this feature has no `started_at`. It never times out.
+
 ## Run log
 
 Each rein process that steps a process appends JSON Lines to a shared folder. `rein watch` reads the folder to show the agents that use rein now.
@@ -171,6 +180,7 @@ Each rein process that steps a process appends JSON Lines to a shared folder. `r
 | `answer` | `run`, `key`, `value`, `step` (error steps too) |
 | `stop` | `run` |
 | `step` | `program`, `request`, `step` (`rein step` only) |
+| `timeout` | Written when a run ends on its deadline. The line is `{"event":"timeout"}`. |
 
 `program` is the program name, the root path, or null. `step` and `request` are the `StepResponse` and `StepRequest` JSON. A failed start has `run` null, because no run exists.
 
