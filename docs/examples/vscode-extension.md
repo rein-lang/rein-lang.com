@@ -15,16 +15,16 @@ Each run reads the repo and the Marketplace, then does the first missing step. R
 
 | File | Function | Job |
 | --- | --- | --- |
-| `main.rein` | `main` | Entry point. `scripts/read-state.sh` reads the state; the first missing step runs. |
-| `rename.rein` | `rename` | The user picks a free name. Marketplace names are unique across all publishers. |
+| `main.rein` | `main` | Entry point. `read-state.sh` reads the state; the first missing step runs. |
+| `rename.rein` | `rename` | The user picks a free name. Marketplace names are unique across all publishers. `check-name.sh` checks both names are free. |
 | `create_publisher.rein` | `create_publisher` | The user signs in. The agent creates the publisher, or uses one the user owns. |
-| `add_icon.rein` | `add_icon` | `scripts/make-icon.sh` makes a 256 px icon from the project logo. No logo hands off to `logo-creation`. |
+| `add_icon.rein` | `add_icon` | `make-icon.sh` makes a 256 px icon from the project logo. No logo hands off to `logo-creation`. |
 | `write_readme.rein` | `write_readme` | The README Install section leads with the Marketplace. |
-| `add_workflow.rein` | `add_workflow` | `scripts/add-workflow.sh` adds a workflow that publishes on a merge to `main` with trusted publishing. |
+| `add_workflow.rein` | `add_workflow` | `add-workflow.sh` adds a workflow that publishes on a merge to `main` with trusted publishing. |
 | `release.rein` | `release` | Checks the trust policy. The merge of a version bump is the release. |
 | `release/trust_workflow.rein` | `release/trust_workflow` | After the user approves, creates the Marketplace trust policy for the workflow. |
-| `release/publish.rein` | `release/publish` | `scripts/watch-publish.sh` waits for the publish run of the merge and reports the result. |
-| `check_install.rein` | `check_install` | `scripts/check-install.sh` installs from the Marketplace and reads the VS Code log. |
+| `release/publish.rein` | `release/publish` | `release/watch-publish.sh` waits for the publish run of the merge and reports the result. |
+| `check_install.rein` | `check_install` | `check-install.sh` installs from the Marketplace and reads the VS Code log. |
 
 ## What it shows
 
