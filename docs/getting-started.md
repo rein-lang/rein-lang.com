@@ -11,9 +11,11 @@ Rein programs are apps for AI agents. This page installs the `rein` command, the
 Install the binary from a release tag:
 
 ```sh
-cargo install --git https://github.com/rein-lang/rein --tag v0.1.5 --locked rein
+cargo install rein --locked
 rein --version
 ```
+
+The current release is 0.1.6.
 
 If you do not want to install it, clone [rein-lang/rein](https://github.com/rein-lang/rein) and run it from that folder with `cargo run -p rein -- <command>`.
 
