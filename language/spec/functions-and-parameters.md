@@ -14,7 +14,7 @@
 
 - `@timeout("10m")` sets the function budget. It sits above the function doc comment, on its own line.
 - A function has at most one `@timeout`. It is allowed on any function.
-- `main` must have `@timeout`. A `main` without it gives a warning now, and an error in a later release.
+- `main` must have `@timeout`. A `main` without it is a `rein check` error. `rein migrate timeouts` adds `@timeout(0)` to each program that has none.
 - `@timeout(0)` means no limit.
 - A duration uses the `humantime` style: `30s`, `10m`, `1h30m`, `2d`, `1w`. The units are `s`, `m` or `min`, `h`, `d` and `w`.
 - The clock is wall clock. It starts when the run starts and never pauses. Waits on CI, owner answers and hand-offs all count.

@@ -80,6 +80,7 @@ When a file has a syntax error, only that error is reported for the file. It is 
 | A function has two `@timeout` annotations |
 | A `@timeout` or `request` `timeout` duration is not valid: a bare number other than `0`, a negative value, an unknown unit, or text that does not parse. The message lists the accepted units (section 4, Timeouts) |
 | A hand-off reaches, inside another program, a program that is not installed or a function that the program does not have (`` `@b/main` hands off to `@c/main`: unknown program `c`; run `rein list` to list programs, or `rein install -g c` to install it ``). It is reported on the function of this project that starts the hand-off, at 1:1 |
+| `main` has no `@timeout` (`` `main` has no `@timeout`; add `@timeout("10m")` above it, or `@timeout(0)` for no limit. `rein migrate timeouts` adds `@timeout(0)` ``) (section 4, Timeouts) |
 
 ### Warnings
 
@@ -98,4 +99,3 @@ When a file has a syntax error, only that error is reported for the file. It is 
 | An `if` has no empty line above it, unless it is the first statement of its block (`add an empty line before `if``). It points at the `if` keyword. Section 2 has the rule |
 | An `if` block has no empty line after its closing `}`, unless the next non-empty line is a `}` (`add an empty line after the `if` block`). It points at the `}`. Section 2 has the rule |
 | A parameter, struct field or answer name holds an uppercase letter (`` `isDraft` is camelCase; names are snake_case: write `is_draft` ``) |
-| `main` has no `@timeout`. Write `@timeout(0)` for no limit. This is a warning in this release; it becomes an error once all programs have one (section 4, Timeouts) |
