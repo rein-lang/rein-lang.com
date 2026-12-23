@@ -72,6 +72,7 @@ Rules for the schema file:
 - It has `"type": "string"`. Another type is an error: `` a schema type must have `"type": "string"` ``.
 - It has a `title`. The `title` is a valid name, and it is the name that the import gives. Another name is an error: `` `./ticket.schema` declares `Ticket`, not `Issue`; write `import { Ticket } from "./ticket.schema"` ``.
 - Load errors start with the schema file name, such as `` `ticket.schema.json`: a schema type must have `"type": "string"` ``.
+- A program can use the schema type of another installed program: `import { Findings } from "review-handler/findings.schema";` reads `findings.schema.json` in the root of `review-handler`. The importer must declare the program in its `package.json`, as for a hand-off (section 4, References). The run checks values against that program's schema.
 - A file that the project does not have is an error: `` cannot find schema `./ticket.schema`; add a `ticket.schema.json` file ``. The message names the full project path, so a schema in a subfolder shows that folder in the path.
 - A schema type is a type only. Using its name as a function or a struct is an error.
 
