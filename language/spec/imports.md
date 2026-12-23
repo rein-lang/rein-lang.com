@@ -7,12 +7,14 @@ import { fix } from "./ci/fix";
 import { Message } from "./message.struct";
 import { Ticket } from "./ticket.schema";
 import { main } from "pr-handling";
+import { Findings } from "review-handler/findings.schema";
 ```
 
 - `import { fix } from "./ci/fix";` names the function that `ci/fix.rein` declares with `export default function`.
 - `import { Message } from "./message.struct";` names the struct that `message.struct.rein` declares with `export default interface`.
 - `import { Ticket } from "./ticket.schema";` names the string type that `ticket.schema.json` declares as its `title`. See [Format and schema types](format-and-schema-types.md).
 - `import { main } from "pr-handling";` names the entry function of the installed program `pr-handling`. The name is the name that the entry declares, here `main`.
+- `import { Findings } from "review-handler/findings.schema";` names the schema type of `findings.schema.json` in the root of the installed program `review-handler`. A shared struct of a program is named the same way: `import { Message } from "some-program/message.struct";`.
 
 Rules:
 
@@ -23,6 +25,7 @@ Rules:
 - A path that starts with `./` or `../` names a file of the project. It has no `.rein` extension. The target must stay inside the project root, as in References (section 4).
 - `"./message.struct"` names `message.struct.rein`. A struct name is used only as a type. A schema name is used only as a type. A function name is used only as a hand-off, a template call or an `await`.
 - A bare path, such as `"pr-handling"`, names an installed program. The `package.json` dependency rules of References apply. Any other function of the program is an error. Call the program by its entry instead: https://rein-lang.com/docs/call-programs-by-entry.
+- A bare path can also name a type file of an installed program: the program name, `/`, and a path that ends in `.schema` or `.struct`, such as `"review-handler/findings.schema"`. The path is relative to the root of that program. It finds the program as a program import does, and the same `package.json` dependency rule applies. A missing file is an error that names the program: `` program `review-handler`: cannot find schema `./gone.schema`; add a `gone.schema.json` file ``. A type is used only as a type, so the program's functions stay private.
 - The function identity stays the root-relative name, such as `ci/fix`. The CLI, the JSON output, the graph and the answer keys do not change.
 - An import name cannot be a std name, such as `delegate` or `askUser`. Std names stay global and need no import. Two imports with the same local name are an error.
 - An import name cannot equal a parameter, destructured field, const or struct name of the file. rein 0.1.4 gives a warning. rein 0.2.0 makes it an error.
