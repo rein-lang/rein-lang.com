@@ -58,6 +58,7 @@ The answer for that request, in `answers`:
 - The `clock` object holds the run's deadline. Every response has it. The caller sends it back in the next request, with `answers`.
 - When a deadline has passed, the response is an `error` step with `reason: "timeout"`. It has `message`, `limit_s`, `elapsed_s` and `key`, the key the run waits on. It also names the budget that fired: `run`, `function NAME` or `request KEY`.
 - A timeout gives exit code 124, not 1. The run ends. A later call with the same clock gets the same timeout error.
+- A budget that passes inside an `await` with `?? value` gives no error step. The value goes into `answers` under the `const`'s key, and the response is the next step after the `await`. A late answer inside that call is dropped, and the fallback answers instead.
 - A run that times out writes a `timeout` line to its run log ([interface.md](../interface.md)).
 - Timeouts are set by `@timeout` (section 4, Timeouts) and the `timeout` option of a request (section 4, Async requests). `--timeout` and `REIN_TIMEOUT` override the `main` budget (section 10).
 

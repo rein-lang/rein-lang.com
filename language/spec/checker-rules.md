@@ -77,6 +77,7 @@ When a file has a syntax error, only that error is reported for the file. It is 
 | A boolean const name clashes with a parameter (`` `x` shadows a parameter; pick another name ``) or with an answer or another const (`` duplicate name `x` ``). An answer that clashes with a parameter gives `duplicate name`, not the shadow text |
 | The process root has no `main.rein` (`project has no main.rein; it is the agent's entry point`). It is reported on `main.rein`, at 1:1. A step reports it only when its entry is missing too |
 | A `@timeout` is not above a function (a non-function target) |
+| A `?? value` that does not fit the answer's type: `` the fallback does not fit `name`: ... `` (section 4, Calls with return) |
 | A function has two `@timeout` annotations |
 | A `@timeout` or `request` `timeout` duration is not valid: a bare number other than `0`, a negative value, an unknown unit, or text that does not parse. The message lists the accepted units (section 4, Timeouts) |
 | A hand-off reaches, inside another program, a program that is not installed or a function that the program does not have (`` `@b/main` hands off to `@c/main`: unknown program `c`; run `rein list` to list programs, or `rein install -g c` to install it ``). It is reported on the function of this project that starts the hand-off, at 1:1 |

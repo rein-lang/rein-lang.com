@@ -19,6 +19,7 @@
 - A duration uses the `humantime` style: `30s`, `10m`, `1h30m`, `2d`, `1w`. The units are `s`, `m` or `min`, `h`, `d` and `w`.
 - The clock is wall clock. It starts when the run starts and never pauses. Waits on CI, owner answers and hand-offs all count.
 - A deadline is fixed when the run starts. Nothing extends it.
+- A budget inside an `await` with `?? value` does not end the run: the value is the answer (section 4, Calls with return, Fallback answers).
 - The function budget starts at the first step that enters the function. Each call gets a fresh clock.
 - A hand-off child has the earlier of its own budget and the caller's deadline. Nested deadlines take the minimum.
 - `--timeout` and `REIN_TIMEOUT` override the `main` budget (section 10, CLI).
