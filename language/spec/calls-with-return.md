@@ -39,3 +39,20 @@ export default async function work(
 - `await name` outside a `const` answer is an error: `` `await` gives an answer; import the program, then write `/** question */ const name: Type = await program(...);`, then read `name` ``.
 - `rein step` walks the target as a hand-off. Its questions and requests have the target's keys after the caller's answer key and `>`, such as `work.projects>@priority-projects/main.has_list` (section 11). Each call has its own keys, so two calls of one function, or each level of a recursive call, ask their questions again. A hand-off inside it is followed. When the target ends with text, the run does not end: the next step is a request for the `const` (section 11). When the `const` has an answer, the function goes on after the `await`.
 - A target may itself use `await`. The innermost `await` is answered first.
+
+#### Fallback answers
+
+`?? value` after an `await` gives the answer when the wait fails or passes a budget. The walk then goes on after the `await`:
+
+```ts
+/** Did the review finish? */
+const reviewed: boolean = await review(pr=pr) ?? false;
+```
+
+- The value is a literal of the answer's type: `true` or `false`, a tag such as `"skipped"`, or a struct with every field, such as `` { repos: `-`, none: true } ``. A field of a struct takes `true`, `false`, a tag, or text in backticks with no `${}`. A value outside the type is a check error: `` the fallback does not fit `name`: ... ``.
+- A call fails when its walk stops with an error, such as a missing argument, a bad format or the 64-step limit.
+- A call passes a budget when a `@timeout` inside it passes: the target's own budget, or the budget of a function or a request it reaches.
+- A `request` with a `timeout` takes `??` too: ``await request(`Wait for CI`, { timeout: "10m" }) ?? "late"``.
+- The run budget and the caller's own `@timeout` are not caught. A deadline is fixed, so nothing extends it.
+- The innermost `await` with a fallback answers first. An `await` with no `??` keeps the old rule: the run ends with the error or the timeout.
+- `rein step`, `rein run` and saved runs put the fallback in `answers` under the `const`'s key, such as `work.projects`. A later step reads it as any other answer.

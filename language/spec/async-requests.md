@@ -35,6 +35,7 @@ export default async function answerFaq(
 - `await` needs `export default async function`. An `async` function with no `await` is a warning: `` `async` function has no `await`; drop `async` ``.
 - An answer is never free text. To get a value such as a link, answer a struct with a `string` field (next section).
 - `await request(x, { timeout: "3m" })` sets a budget for this request. Its clock starts when the request step is first returned, and stops at its answer. A deadline of the run or the function still applies if it is earlier (section 4, Timeouts).
+- `await request(x, { timeout: "3m" }) ?? false` gives `false` as the answer when the request budget passes, and the run goes on (section 4, Calls with return, Fallback answers).
 - The answer is stateless. When the run reaches the `await`, and no value is given for the answer, the run stops with a request (section 9).
 
 ### Struct answers
