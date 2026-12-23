@@ -49,7 +49,7 @@ export default async function work(
 const reviewed: boolean = await review(pr=pr) ?? false;
 ```
 
-- The value is a literal of the answer's type: `true` or `false`, a tag such as `"skipped"`, or a struct with every field, such as `` { repos: `-`, none: true } ``. A field of a struct takes `true`, `false`, a tag, or text in backticks with no `${}`. A value outside the type is a check error: `` the fallback does not fit `name`: ... ``.
+- The value is a literal of the answer's kind: `true` or `false` for a `boolean`, a tag in quotes such as `"skipped"` for a tag answer, text in backticks such as `` `none` `` for a text answer, or a struct with every field, such as `` { repos: `-`, none: true } ``. A field of a struct takes `true`, `false`, a tag, or text in backticks. Text has no `${}`. A callback answer takes no fallback. A value of another kind is a parse error, such as `` this answer takes `true` or `false` after `??` ``. A value outside the type is a check error: `` the fallback does not fit `name`: ... ``.
 - A call fails when its walk stops with an error, such as a missing argument, a bad format or the 64-step limit.
 - A call passes a budget when a `@timeout` inside it passes: the target's own budget, or the budget of a function or a request it reaches.
 - A `request` with a `timeout` takes `??` too: ``await request(`Wait for CI`, { timeout: "10m" }) ?? "late"``.

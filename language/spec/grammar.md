@@ -17,7 +17,7 @@ switch      := "switch" "(" IDENT ")" "{" clause* "}"
 clause      := "case" STRING ":" (block | stmt*)   // a label with no body joins the next body
 answer      := DOC "const" IDENT ":" (type | IDENT | REF) "=" "await" awaited ("??" fallback)? ";"?   // IDENT or REF: a struct answer (section 4, Struct answers)
 fallback    := literal | "{" IDENT ":" literal ("," IDENT ":" literal)* ","? "}"   // the answer when the wait fails or passes a budget (section 4, Calls with return)
-literal     := "true" | "false" | STRING | TEMPLATE   // TEMPLATE only as a struct field, with no ${}
+literal     := "true" | "false" | STRING | TEMPLATE   // TEMPLATE for a text answer or a struct field, with no ${}
 bconst      := DOC? "const" IDENT (":" "boolean")? "=" expr ";"?   // a boolean const, in a function body only (section 5)
 awaited     := "request" "(" value ("," "{" "timeout" ":" STRING "}")? ")"   // ask the agent to do a step; the options object sets a budget (section 4, Async requests)
              | REF | REF "(" args ")"        // a call with return (section 4, Calls with return)

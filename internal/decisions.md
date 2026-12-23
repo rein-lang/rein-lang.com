@@ -165,7 +165,7 @@ Anyone can build and share a program, so two authors can pick the same name. The
 
 - `const x: T = await f(args) ?? value;` gives `value` as the answer when the call fails or passes a budget inside it. The walk goes on after the `await`. Why: a caller could not handle a callee that failed or timed out, so the whole run failed (rein#396).
 - `??` is the TypeScript operator for "use this value when there is none", and it is one token after the `await`. Why: no new block, so the "no `else`" rule and the one-statement answer form stay. A `try`/`catch` would add a block and a second path.
-- The value is a literal of the answer's type: `true`, `false`, a tag, or a struct literal with every field. It has no `${}`. Why: the runtime gives the fallback outside the function's walk, so it must be a fixed answer. The checker tests it as it tests a sent answer.
+- The value is a literal of the answer's kind: `true` or `false`, a quoted tag, text in backticks, or a struct literal with every field. It has no `${}`. Why: the runtime gives the fallback outside the function's walk, so it must be a fixed answer. The checker tests it as it tests a sent answer.
 - A failure is an error step inside the call's walk. A timeout is a `@timeout` of a function the call reaches, or a request `timeout` inside it. The run budget and the caller's own budget are not caught. Why: a deadline is fixed when it starts, so a fallback must not extend the run.
 - The innermost `await` with a fallback answers first. The fallback is stored as an answer under the `const`'s key. Why: `rein step` stays stateless. A later step replays it as any other answer.
 - A `request` with a `timeout` takes `??` too. Why: one rule for every `await`.
