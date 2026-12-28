@@ -80,7 +80,8 @@ When a file has a syntax error, only that error is reported for the file. It is 
 | A `?? value` that does not fit the answer's type: `` the fallback does not fit `name`: ... `` (section 4, Calls with return) |
 | A function has two `@timeout` annotations |
 | A `@timeout` or `request` `timeout` duration is not valid: a bare number other than `0`, a negative value, an unknown unit, or text that does not parse. The message lists the accepted units (section 4, Timeouts) |
-| A hand-off reaches, inside another program, a program that is not installed, a function that the program does not have, or a missing file of that same program (`` `@b/main` hands off to `@c/main`: unknown program `c`; run `rein list` to list programs, or `rein install -g c` to install it ``). It is reported on the function of this project that starts the hand-off, at 1:1 |
+| A hand-off reaches, inside another program, a program that is not installed or a function that the program does not have (`` `@b/main` hands off to `@c/main`: unknown program `c`; run `rein list` to list programs, or `rein install -g c` to install it ``). It is reported on the function of this project that starts the hand-off, at 1:1 |
+| A hand-off reaches a file of another program that has a syntax error, a reference to a missing local file, or a used import that does not check (`` program `b` has an error in `@b/main`: cannot find function `@./gone`; fix it in that program, or install a version of `b` that has the fix ``). It is reported on the function of this project that starts the hand-off, at 1:1 |
 | `main` has no `@timeout` (`` `main` has no `@timeout`; add `@timeout("10m")` above it, or `@timeout(0)` for no limit. `rein migrate timeouts` adds `@timeout(0)` ``) (section 4, Timeouts) |
 
 ### Warnings
