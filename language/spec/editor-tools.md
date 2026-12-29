@@ -29,11 +29,11 @@ The `reason` of a `stopped` event is one of four:
 - `entry`: the first question or request, when `launch` has `stopOnEntry`. The next `continue` or step sends `rein/ask`.
 - `breakpoint`: a line with a breakpoint. It replaces the other three reasons on that line. The next `continue` or step sends `rein/ask`. At the end there is no question: it sends `output` and `terminated`.
 
-A client must not wait for `stopped` before it shows a question. `rein/ask` comes alone for a text or format input of the entry that has no value (its `kind` is `input`), for the question after an `entry` or `breakpoint` stop, and for each question with `noDebug`. Each question is sent once. A `continue` or a step while a question is open sends no second `rein/ask`: it sets how the walk goes on after the answer. A refused answer gets a failed response, and the question stays open.
+A client must not wait for `stopped` before it shows a question. `rein/ask` comes alone for a text or format input of the entry that has no value (its `kind` is `input`), for the question after an `entry` or `breakpoint` stop, and for each question with `noDebug`. A `continue` or a step while a question is open sends no second `rein/ask`: it sets how the walk goes on after the answer. When the value for an open question is refused, the adapter sends a failed response with the cause, then `rein/ask` for the same question again. An answer with no `key`, or with a key that no question waits for, gets only the failed response.
 
 With `noDebug`, `stopOnEntry` and the breakpoints have no effect. When `configurationDone` comes before `launch`, the walk starts at `launch`.
 
 Two failures have their own shape:
 
-- A breakpoint that cannot stop the program has `verified: false` and a `message` with the cause: no question, request or return is on the line, the file cannot be read, the file has a syntax error, or the file is not a function file of its program.
+- A breakpoint that cannot stop the program has `verified: false` and a `message` with the cause: the walk never stops on that line, the file cannot be read, the file has a syntax error, or the file is not a function file of the program. After `launch`, the program is the one that runs. A `setBreakpoints` request with no `source.path` gets a failed response.
 - A message that the adapter cannot read, such as one with no `Content-Length` header or with a body that is not JSON, gets a failed response with `request_seq` 0 and an empty `command`. An `output` event with category `stderr` and the cause follows. The client must show that event, since the response matches no request. The session goes on. When the stream fails or ends inside a body, `rein dap` exits with code 1.
