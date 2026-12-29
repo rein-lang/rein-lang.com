@@ -32,3 +32,8 @@ The `reason` of a `stopped` event is one of four:
 A client must not wait for `stopped` before it shows a question. `rein/ask` comes alone for a text or format input of the entry that has no value (its `kind` is `input`), for the question after an `entry` or `breakpoint` stop, and for each question with `noDebug`. Each question is sent once. A `continue` or a step while a question is open sends no second `rein/ask`: it sets how the walk goes on after the answer. A refused answer gets a failed response, and the question stays open.
 
 With `noDebug`, `stopOnEntry` and the breakpoints have no effect. When `configurationDone` comes before `launch`, the walk starts at `launch`.
+
+Two failures have their own shape:
+
+- A breakpoint that cannot stop the program has `verified: false` and a `message` with the cause: no question, request or return is on the line, the file cannot be read, the file has a syntax error, or the file is not a function file of its program.
+- A message that the adapter cannot read, such as one with no `Content-Length` header or with a body that is not JSON, gets a failed response with `request_seq` 0 and an empty `command`. An `output` event with category `stderr` and the cause follows. The client must show that event, since the response matches no request. The session goes on. When the stream fails or ends inside a body, `rein dap` exits with code 1.
