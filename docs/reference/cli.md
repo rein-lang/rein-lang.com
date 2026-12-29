@@ -56,9 +56,9 @@ A small language for agent decision processes
 * `eval` — Evaluate one function, for debugging. Agents use `rein run` or `rein step`
 * `step` — Step the whole process from `main`. This is the agent-facing interface: answer one key per call
 * `describe` — Print a function's schema as JSON
-* `graph` — Print the program graph: functions, questions, branches, outcomes, and hand-offs. With answers, mark the path the process takes. The graph shows functions, not calls: a function called several times with `await` is marked with the answers of its first call
+* `graph` — Print the program graph: functions, questions, branches, outcomes, and hand-offs. With answers, mark the path the process takes. The graph shows functions, not calls: a function called several times with `await` is marked with the answers of its first call. A function that a retry cycle visits again is marked with the answers of its latest visit
 * `debug` — Debug a program in the browser: set inputs and answers, step through, and watch the path the process takes
-* `watch` — Show the agents that use rein now: their programs, answers and the step each run waits on, in a browser page. The process graph shows functions, not calls: a function called several times with `await` is marked with the answers of its first call
+* `watch` — Show the agents that use rein now: their programs, answers and the step each run waits on, in a browser page. The process graph shows functions, not calls: a function called several times with `await` is marked with the answers of its first call. A function that a retry cycle visits again is marked with the answers of its latest visit
 * `list` — List the programs visible from here, as `ls` lists files: names, or `-l` for details. Operands are name globs
 * `show` — Print a program's source: its manifest and every .rein file
 * `serve` — Serve the agent interface. Runs are saved to files, so they survive a restart of the server
@@ -241,7 +241,7 @@ Print a function's schema as JSON
 
 ## `rein graph`
 
-Print the program graph: functions, questions, branches, outcomes, and hand-offs. With answers, mark the path the process takes. The graph shows functions, not calls: a function called several times with `await` is marked with the answers of its first call
+Print the program graph: functions, questions, branches, outcomes, and hand-offs. With answers, mark the path the process takes. The graph shows functions, not calls: a function called several times with `await` is marked with the answers of its first call. A function that a retry cycle visits again is marked with the answers of its latest visit
 
 **Usage:** `rein graph [OPTIONS] [PROGRAM]`
 
@@ -295,7 +295,7 @@ Debug a program in the browser: set inputs and answers, step through, and watch 
 
 ## `rein watch`
 
-Show the agents that use rein now: their programs, answers and the step each run waits on, in a browser page. The process graph shows functions, not calls: a function called several times with `await` is marked with the answers of its first call
+Show the agents that use rein now: their programs, answers and the step each run waits on, in a browser page. The process graph shows functions, not calls: a function called several times with `await` is marked with the answers of its first call. A function that a retry cycle visits again is marked with the answers of its latest visit
 
 **Usage:** `rein watch [OPTIONS]`
 
