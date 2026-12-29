@@ -1,0 +1,3 @@
+# core-js arrives with eslint-config-agent; its postinstall only prints a funding banner.
+allowBuilds:
+  core-js: false
