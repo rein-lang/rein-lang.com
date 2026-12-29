@@ -16,6 +16,7 @@ When a file has a syntax error, only that error is reported for the file. It is 
 | The function body is empty (`function must return something`) |
 | A function has more lines than the limit (`` function `NAME` has N lines; the limit is M. Move part of it into its own function and call it with `@./name` ``). It points at the header, `export default function NAME` |
 | `rein.json` sets `maxFunctionLines` to a value that is not a positive integer (`` `maxFunctionLines` in rein.json must be a positive integer, such as 40; found VALUE ``). It points at `rein.json`, and the limit stays 40 |
+| A program has more than 20 branches of logic (`` the program has N branches of logic; the limit is 20. It has more than one responsibility. Move part of it into its own program and call it ``). It points at the header of the entry. Only `rein check` and the editor show it: a program over the limit still runs |
 | A line has more characters than the limit (`` line has N characters; the limit is M. Break the line; a long text can be a template (backticks) that spans lines ``). It points at the part of the line after character M |
 | `rein.json` sets `maxLineLength` to a value that is not a positive integer (`` `maxLineLength` in rein.json must be a positive integer, such as 80; found VALUE ``). It points at `rein.json`, and the limit stays 80 |
 | Two parameters share a name |
