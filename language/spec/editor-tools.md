@@ -21,3 +21,19 @@ The code is in `crates/rein/src/lsp/`, one module per feature. It reads the tree
 ### Debug adapter
 
 The code is in `crates/rein/src/dap/`. `rein dap` speaks the Debug Adapter Protocol over stdio. It walks a program with the step engine (section 11), so it has no evaluator of its own. It stops at a line breakpoint on a question, a request, a hand-off, or the end. A question with no answer is sent to the client as a `rein/ask` event. Its `type` is `string`, `boolean`, `union` or `struct`, or the JSON name of a format input, such as `iri` ([Format and schema types](format-and-schema-types.md)). The client answers with a `rein/answer` request, and the walk goes on. The editor side and the steps for the user are in the [VS Code extension README](https://github.com/rein-lang/vscode-rein#readme).
+
+The `reason` of a `stopped` event is one of four:
+
+- `pause`: the walk reached a question or a request after a `continue`, or at the start without `stopOnEntry`. `rein/ask` follows at once.
+- `step`: the same, after a step. An answer does not change the command: after a step and an answer, the next stop is `step` too. `rein/ask` follows at once.
+- `entry`: the first question or request, when `launch` has `stopOnEntry`. The next `continue` or step sends `rein/ask`.
+- `breakpoint`: a line with a breakpoint. It replaces the other three reasons on that line. The next `continue` or step sends `rein/ask`. At the end there is no question: it sends `output` and `terminated`.
+
+A client must not wait for `stopped` before it shows a question. `rein/ask` comes alone for a text or format input of the entry that has no value (its `kind` is `input`), for the question after an `entry` or `breakpoint` stop, and for each question with `noDebug`. A `continue` or a step while a question is open sends no second `rein/ask`: it sets how the walk goes on after the answer. When the value for a question that was already asked is refused, the adapter sends a failed response with the cause. An `output` event with category `stderr` and the same cause follows, then `rein/ask` for the same question again. An answer with no `key`, or with a key that no question waits for, gets only the failed response.
+
+With `noDebug`, `stopOnEntry` and the breakpoints have no effect. When `configurationDone` comes before `launch`, the walk starts at `launch`.
+
+Two failures have their own shape:
+
+- A breakpoint that cannot stop the program has `verified: false` and a `message` with the cause: the walk never stops on that line, the file cannot be read, the file has a syntax error, or the file is not a function file of the program. After `launch`, the program is the one that runs, and a file that changed after `launch` is refused until the session starts again. When two returns give the same result, the walk reports the first one, so a breakpoint on a later one is refused and the `message` gives the line to use. A `setBreakpoints` request with no `source.path` gets a failed response.
+- A message that the adapter cannot read, such as one with no `Content-Length` header or with a body that is not JSON, gets a failed response with `request_seq` 0 and an empty `command`. An `output` event with category `stderr` and the cause follows. The client must show that event, since the response matches no request. The session goes on. When the stream fails or ends inside a body, `rein dap` exits with code 1.
