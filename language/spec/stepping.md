@@ -73,7 +73,7 @@ The answer for that request, in `answers`:
 - A string parameter cannot be answered. It is an input: give it in `inputs`.
 - A `string` parameter of the entry function that has no key in `inputs` is an error: `` missing input `pr`; give it with --input pr=<value> ``.
 - A key in `inputs` that is not a `string` parameter of the entry function is an error: `` unknown input `x` ``.
-- A project with checker errors is refused. The error lists the diagnostics. Warnings do not block a step.
+- A project with checker errors is refused. The error lists the diagnostics. Warnings do not block a step. One error does not block a step either: more than 20 branches of logic in the program. Only `rein check` and the editor show it.
 - A template cannot be the entry.
 
 ### Statelessness

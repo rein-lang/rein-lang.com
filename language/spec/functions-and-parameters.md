@@ -9,6 +9,7 @@
 - An empty body is an error: `function must return something`.
 - A function has at most 40 lines. Its lines run from the `export default` line to its closing `}`, both included. Every line counts, blank and comment lines too. The doc comment above the function and any `interface` outside those lines do not count.
 - A program sets another limit with `maxFunctionLines` in its `rein.json`: a positive integer, such as `"maxFunctionLines": 60`. A `.struct.rein` file is not a function, so the limit does not apply to it.
+- A program has at most 20 branches of logic. Each `if` counts 1. Each `case` body of a `switch` counts 1, so labels that share a body count 1 together. The count is the sum over all `.rein` files of the program. A linked program that it calls does not count. No `rein.json` field changes this limit. `rein check` and the editor show the error, and a program over the limit still runs.
 
 ### Timeouts
 
