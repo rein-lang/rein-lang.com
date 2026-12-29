@@ -6,7 +6,7 @@ description: "Reference for rein graph, debug and watch. Draw the decision graph
 
 ## `rein graph`
 
-Print the program graph: functions, questions, branches, outcomes, and hand-offs. With answers, mark the path the process takes. The graph shows functions, not calls: a function called several times with `await` is marked with the answers of its first call
+Print the program graph: functions, questions, branches, outcomes, and hand-offs. With answers, mark the path the process takes. The graph shows functions, not calls: a function called several times with `await` is marked with the answers of its first call. A function that a retry cycle visits again is marked with the answers of its latest visit
 
 **Usage:** `rein graph [OPTIONS] [PROGRAM]`
 
@@ -60,7 +60,7 @@ Debug a program in the browser: set inputs and answers, step through, and watch 
 
 ## `rein watch`
 
-Show the agents that use rein now: their programs, answers and the step each run waits on, in a browser page. The process graph shows functions, not calls: a function called several times with `await` is marked with the answers of its first call
+Show the agents that use rein now: their programs, answers and the step each run waits on, in a browser page. The process graph shows functions, not calls: a function called several times with `await` is marked with the answers of its first call. A function that a retry cycle visits again is marked with the answers of its latest visit
 
 **Usage:** `rein watch [OPTIONS]`
 
